@@ -1,1 +1,2397 @@
-return(function(...)local l=game:GetService("Players")local p=game:GetService("ReplicatedStorage")local j=game:GetService("RunService")local n=game:GetService("UserInputService")local M=game:GetService("MarketplaceService")local X=game:GetService("TweenService")local P pcall(function()P=game:GetService("VirtualInputManager")end)local O=l.LocalPlayer local u=workspace.CurrentCamera local q=false local z local L=nil local F={relic=0;relicSeen={},rare={VoidChest=true;DiamondChest=true;GoldChest=true}}local R="DrillAutoConfig.txt"local f={core=true;loaded=false}local function s()pcall(function()if type(isfile)~="function"or not isfile(R)then return end local l=readfile(R)if type(l)~="string"then return end f.loaded=true for l,p in string.gmatch(l,"([%w_]+)=([01])")do if l=="core"then f.core=p=="1"end end end)end local function J()pcall(function()if type(writefile)~="function"then return end writefile(R,string.format("core=%d\n",f.core and 1 or 0))end)end s()local S=nil local h=nil local C=nil local o=0 local a=workspace.Gravity if a<=1 then a=196.2 end local function A()for l,p in ipairs(workspace:GetDescendants())do if p:IsA("ProximityPrompt")then p.HoldDuration=0 end end end local function e()pcall(function()local l={}local p,j=pcall(function()return game:GetService("CoreGui")end)if p and j then table.insert(l,j)end local n,M=pcall(function()return gethui and gethui()end)if n and M then table.insert(l,M)end table.insert(l,O:FindFirstChild("PlayerGui"))for l,p in ipairs(l)do if p then for l,p in ipairs(p:GetDescendants())do if p:IsA("ScreenGui")then local l=string.lower(p.Name)if string.find(l,"loading",1,true)or string.find(l,"pause",1,true)then p.Enabled=false end end end end end end)end local y=0 j.Heartbeat:Connect(function()local l=os.clock()if l-y<.5 then return end y=l pcall(e)if not q then return end pcall(A)end)A()local G=false local v=nil local K=false local E=nil local Q="\233\146\187\230\142\162\232\135\179\229\156\176\231\144\131\230\160\184\229\191\131"local T="\229\156\176\231\144\131"local g=""local function B()local l=g if not l or l==""then return 0 end local p=((l:gsub("\226\128\139","")):gsub("\194\160"," ")):gsub("\227\128\128"," ")p=string.match(p,"^%s*(.-)%s*$")or p if p==T then return 2 end if string.find(p,Q,1,true)then return 1 end return 0 end task.spawn(function()pcall(function()local l=M:GetProductInfo(game.PlaceId)g=l.Name end)end)local Y=35537.891 local H=101906032112547 local x=102.41 local r=7.891 local V=80 local i=.1 local k=441.0584 local t={378.91;520.1314,666.66}local W=.78 local U=-770.78 local Z=.178 local w=-74 local D=.0178 local I=5 local d=nil local m=nil local c=nil local b=0 local N={{pos=Vector3.new(52.46,2.67,-63.39),callback=function()local l={[1]=(workspace.Lobby.Drills.Model:GetChildren())[2].QueueSpot,[2]=1;[3]="Earth";[4]=true;[5]=false}p.Packages._Index["sleitnick_knit@1.4.6"].knit.Services.TeleportManagerService.RF.CreatedZone:InvokeServer(unpack(l))end};{pos=Vector3.new(17.46,2.67,-63.39);callback=function()local l={[1]=workspace.Lobby.Drills.Model.Model.QueueSpot,[2]=1;[3]="Earth";[4]=true;[5]=false}p.Packages._Index["sleitnick_knit@1.4.6"].knit.Services.TeleportManagerService.RF.CreatedZone:InvokeServer(unpack(l))end},{pos=Vector3.new(-15.54,2.67,-63.39);callback=function()local l={[1]=(workspace.Lobby.Drills.Model:GetChildren())[4].QueueSpot,[2]=1;[3]="Earth";[4]=true,[5]=false}p.Packages._Index["sleitnick_knit@1.4.6"].knit.Services.TeleportManagerService.RF.CreatedZone:InvokeServer(unpack(l))end},{pos=Vector3.new(-48.54,2.67,-63.39),callback=function()local l={[1]=(workspace.Lobby.Drills.Model:GetChildren())[3].QueueSpot;[2]=1,[3]="Earth";[4]=true,[5]=false}p.Packages._Index["sleitnick_knit@1.4.6"].knit.Services.TeleportManagerService.RF.CreatedZone:InvokeServer(unpack(l))end}}local function lm(p)for l,j in ipairs(l:GetPlayers())do if j~=O then local l=j.Character if l then local j=l:FindFirstChild("HumanoidRootPart")if j then local l=j.Position.X-p.X local n=j.Position.Z-p.Z if math.sqrt(l*l+n*n)<=I then return true end end end end end return false end local pm={}local jm=0 local function nm(l)local p=O.Character if not p then return false end if p:IsDescendantOf(l.model)then return true end local j=p:FindFirstChild("HumanoidRootPart")if not j then return false end local n=j.Position for l,p in ipairs(l.parts)do local j=p.Position local M=j.X-n.X local X=j.Y-n.Y local P=j.Z-n.Z if(M*M+X*X)+P*P<=64 then return true end end return false end local function Mm(p)for l,j in ipairs(l:GetPlayers())do if j~=O then local l=j.Character if l then if l:IsDescendantOf(p.model)then return true end local j=l:FindFirstChild("HumanoidRootPart")if j then local l=j.Position for p,j in ipairs(p.parts)do local n=j.Position local M=n.X-l.X local X=n.Y-l.Y local P=n.Z-l.Z if(M*M+X*X)+P*P<=64 then return true end end end end end end return false end local function Xm()local l={}local p=O.Character for j,n in ipairs(workspace:GetDescendants())do if n:IsA("Model")and n~=p then local p={}local j=nil for l,n in ipairs(n:GetDescendants())do local M=n.ClassName if M=="TouchInterest"or M=="TouchTransmitter"then local l=n.Parent if l and l:IsA("BasePart")then j=j or l end elseif n:IsA("BasePart")then p[#p+1]=n end end if j then p[#p+1]=j l[#l+1]={model=n;touch=j,parts=p}end end end pm=l jm=os.clock()end local function Pm()if#pm==0 or os.clock()-jm>1.5 then Xm()end return pm end local function Om()Pm()for l,p in ipairs(pm)do if p.model.Parent and nm(p)then return true end end return false end local function um(l,p)Pm()local j={}for p,n in ipairs(pm)do if n.model.Parent and not Mm(n)then local p=n.touch.Position local M=p.X-l.X local X=p.Z-l.Z j[#j+1]={e=n,d=M*M+X*X}end end if#j==0 then return nil,nil end table.sort(j,function(l,p)return l.d<p.d end)local n=p or 1 if n>#j then n=#j end if n<1 then n=1 end local M=j[n]return M.e.model,M.e.touch end local function qm()Pm()for l,p in ipairs(pm)do if p.model.Parent and nm(p)then return p.model,p.touch end end return nil,nil end local function zm(l,p)Pm()local j={}for n,M in ipairs(pm)do if M.model.Parent and(M.model~=p and not Mm(M))then local p=M.touch.Position local n=p.X-l.X local X=p.Z-l.Z j[#j+1]={e=M;d=n*n+X*X}end end if#j==0 then return nil,nil end table.sort(j,function(l,p)return l.d<p.d end)return j[1].e.model,j[1].e.touch end local function Lm(l)local p=nil local j=nil for n,M in ipairs(N)do if not lm(M.pos)then local n=M.pos.X-l.X local X=M.pos.Z-l.Z local P=n*n+X*X if not j or P<j then j=P p=M end end end return p end local function Fm()for l=1,#N,1 do if G then return end pcall(N[l].callback)task.wait(D)end end local Rm=false local function fm()if Rm then return end Rm=true task.spawn(function()while not G and q do if c then for l=1,#N,1 do if G or not q then break end pcall(N[l].callback)task.wait(D)end end task.wait(.38)end Rm=false end)end local sm=false local function Jm()while q and(c and not G)do for l=1,#N,1 do if not((q and c))then return end pcall(N[l].callback)task.wait(D)end end end local Sm=0 local hm=.15 local Cm=nil local om=false local am=nil local Am=nil local em=nil local ym=.456 local Gm=0 local vm=3.8 local Km=.078 local Em=.38 local Qm=0 local Tm=math.huge local gm=.01 local Bm=.01 local function Ym(l)local p=l:FindFirstChild("LockGui",true)if not p then return false end return p:FindFirstChild("Icon")~=nil end local Hm={}local xm={}local rm=false local Vm={}local im=0 local km=0 local function tm(l)local p=string.lower(l)p=string.gsub(p,"[%s_%-%./%(%)]","")return string.find(p,"tiercrystal",1,true)~=nil end local function Wm(l)if tm(l.Name)then return true end local p=l.Parent return p~=nil and tm(p.Name)end local function Um(l,p)local j,n=pcall(function()for l,j in ipairs(workspace:GetDescendants())do if j:IsA("BasePart")and(Wm(j)and(j~=p and(j.Parent~=p and not xm[j])))then if j.Size.Magnitude>0 then return true end end end return false end)return j and n==true end local Zm={CommonChest=true;VoidChest=true,DiamondChest=true;GoldChest=true}local function wm(l)return Zm[l.Name]==true and((l:IsA("Model")or l:IsA("BasePart")))end local function Dm(l)if l:IsA("Model")then return l end return l:FindFirstAncestorOfClass("Model")or l end local function Im(l)local p=nil for l,j in ipairs(l:GetDescendants())do if j:IsA("ProximityPrompt")then if j.Enabled then return j end p=p or j end end return p end local dm={}local mm={}local function cm(l)return l.Name:find("TreasureRoomProps",1,true)~=nil and((l:IsA("Model")or l:IsA("BasePart")))end local bm=0 local Nm=nil local lf=nil local pf=nil local function jf()local l=os.clock()if l-bm<.178 then return Nm,lf,pf end bm=l local p=nil local j=nil local n=nil local M=nil local X=hrp and hrp.Position or Vector3.zero for P,O in ipairs(workspace:GetDescendants())do local u=Hm[O]if wm(O)and(O~=Am and(not Vm[O]and not((u and l<u))))then local l=Dm(O)if l and not Ym(l)then local P=Im(l)if P and P.Enabled then local l=O:IsA("BasePart")and O.Position or(O:GetPivot()).Position local P=((l-X)).Magnitude if not M or P<M then M=P n=O end if not j then local l=O.Parent while l and l~=workspace do if cm(l)and not dm[l]then p=l j=O break end l=l.Parent end end end end end end Nm=p lf=j pf=n return p,j,n end local function nf(l,p)local j=0 pcall(function()for n,M in ipairs(workspace:GetDescendants())do if wm(M)and(M~=Am and not Vm[M])then local n=Dm(M)if n and not Ym(n)then local X=Im(n)if X and X.Enabled then local n=M:IsA("BasePart")and M.Position or(M:GetPivot()).Position if((n-l)).Magnitude<=p then j=j+1 end end end end end end)return j end local function Mf()for l,p in ipairs(workspace:GetDescendants())do if cm(p)and not dm[p]then local l=nil for p,j in ipairs(p:GetDescendants())do if wm(j)and not mm[j]then local p=Dm(j)local n=Im(p)if n then l=j break end end end if l then return p,l end end end return nil,nil end local function Xf(l)if not l or l.Parent==nil then return true end local p=Dm(l)local j=Im(p)if j and j.Enabled then return false end if Ym(p)then return false end return true end local function Pf(l)local p=O.Character if not p then return end local j=p:FindFirstChild("HumanoidRootPart")if not j then return end local n=Dm(l)local M=Im(n)if not M then return end local X=M.Parent if X and X:IsA("BasePart")then if((j.Position-X.Position)).Magnitude>M.MaxActivationDistance+2 then return end end pcall(function()fireproximityprompt(M)end)end local function Of()for l,p in ipairs(workspace:GetDescendants())do if wm(p)then local l=Dm(p)if l and not Ym(l)then local j=Im(l)if j and j.Enabled then return p end end end end return nil end local function uf(l)local p=os.clock()for j,n in ipairs(workspace:GetDescendants())do local M=false if l then if F.rare[n.Name]and((n:IsA("Model")or n:IsA("BasePart")))then M=true end elseif wm(n)then M=true end if M and(n~=Am and not Vm[n])then local l=Hm[n]if not((l and p<l))then local l=Dm(n)if l and not Ym(l)then local p=Im(l)if p and p.Enabled then return n end end end end end return nil end local function qf(l,p)local j=nil local n=nil for M,X in ipairs(workspace:GetDescendants())do if wm(X)then local M=Dm(X)if M and not Ym(M)then local P=Im(M)if P and P.Enabled then local M=X:IsA("BasePart")and X.Position or(X:GetPivot()).Position local P=((M-l)).Magnitude if P<=p and((not n or P<n))then n=P j=X end end end end end return j end local function zf(l)return(string.gsub(string.lower(l),"[%s_%-%./%(%)]",""))end local function Lf(l)if om then return end local p=O.Character if not p then return end local j=p:FindFirstChild("HumanoidRootPart")if not j then return end if l==Am then return end local n=Hm[l]if n and os.clock()<n then return end local M=Dm(l)local X=Im(M)local P=X and X.Parent if not((P and P:IsA("BasePart")))then P=l:IsA("BasePart")and l or nil end em=j.CFrame rm=true K=false om=true Cm=l im=os.clock()local u=P and P.Position or(l:GetPivot()).Position local q=6.6666 if X then local l=X.MaxActivationDistance or 10 if l+2<q then q=math.max(.78,l-.78)end end pcall(function()j.CFrame=CFrame.new(u+Vector3.new(0,-q,0))j.AssemblyLinearVelocity=Vector3.zero j.AssemblyAngularVelocity=Vector3.zero end)task.wait(ym)local L=Im(Dm(l))if L and not L.Enabled then Vm[l]=true Am=l om=false Cm=nil rm=false if em then pcall(function()j.CFrame=em j.AssemblyLinearVelocity=Vector3.zero j.AssemblyAngularVelocity=Vector3.zero end)end return end if L then X=L local l=L.Parent if l and l:IsA("BasePart")then u=l.Position end end local R=os.clock()while os.clock()-R<vm do if Xf(l)then break end if os.clock()<o then break end local p=nil pcall(function()for l,j in ipairs(workspace:GetDescendants())do if p==nil and j.Name=="RelicVisual"then local l,n=pcall(function()return j:IsA("BasePart")and j.Position or(j:GetPivot()).Position end)if l and(n and((n-u)).Magnitude<278)then p=j end end end end)if p then F.relic=F.relic+1 if os.clock()>=o then z.Text="\230\163\128\230\181\139\229\136\176\230\176\180\230\153\182\239\188\140\230\173\163\229\156\168\228\188\160\233\128\129"end for l=1,8,1 do local n,M=pcall(function()return p:IsA("BasePart")and p.Position or(p:GetPivot()).Position end)if n and M then pcall(function()j.CFrame=CFrame.new(Vector3.new(M.X+.78,M.Y+1.78,M.Z))j.AssemblyLinearVelocity=Vector3.zero j.AssemblyAngularVelocity=Vector3.zero end)end task.wait(.078)if p.Parent==nil then break end end pcall(function()j.CFrame=CFrame.new(u+Vector3.new(0,-q,0))j.AssemblyLinearVelocity=Vector3.zero j.AssemblyAngularVelocity=Vector3.zero end)end local n=Im(Dm(l))if not n or not n.Enabled then break end pcall(function()fireproximityprompt(n)end)if Xf(l)then break end task.wait(Km)end local f=Xf(l)if not f then if os.clock()>=o then z.Text="\229\174\157\231\174\177\230\156\170\229\174\140\230\136\144\228\186\146\229\138\168\239\188\140\229\142\159\229\156\176\233\135\141\232\175\149"end local p=0 while not f and p<78 do p=p+1 if os.clock()<o then break end local j=Im(Dm(l))if not j then break end pcall(function()fireproximityprompt(j)end)task.wait(.38)f=Xf(l)end end if f then Am=l Vm[l]=true else Hm[l]=os.clock()+7 end if em then pcall(function()local l=em.Position j.CFrame=CFrame.new(Vector3.new(l.X,x,l.Z))j.AssemblyLinearVelocity=Vector3.zero j.AssemblyAngularVelocity=Vector3.zero end)end om=false Cm=nil rm=false if f then local l=uf()if l then task.spawn(function()Lf(l)end)end end end local Ff={}local function Rf(l)local p=l.Parent while p and p~=workspace do if p.Name=="CommonChest"or p:FindFirstChild("CommonChest")then return true end p=p.Parent end return false end local function ff(l,p)local j=nil local n=math.huge for M,X in ipairs(workspace:GetDescendants())do if X:IsA("ProximityPrompt")and(X.Enabled and not Ff[X])then if X.ObjectText=="Dig Spot"and X.ActionText=="Dig"then local M=X.Parent local P,O=pcall(function()return M:IsA("BasePart")and M.Position or(M:GetPivot()).Position end)if P and O then local M=O-l local P=(Vector3.new(M.X,0,M.Z)).Magnitude if P<=Tm and(M:Dot(p)>-1 and P<n)then n=P j=X end end end end end return j end local function sf(l)local p=O.Character if not p then return end local j=p:FindFirstChild("HumanoidRootPart")if not j then return end local n=l.Parent if not n then return end local M,X=pcall(function()return n:IsA("BasePart")and n.Position or(n:GetPivot()).Position end)if not M or not X then return end em=j.CFrame rm=true K=false om=true z.Text="\229\183\178\230\137\190\229\136\176\229\159\139\232\151\143\231\130\185\229\185\182\230\140\150\230\142\152"local P=Vector3.new(X.X,x,X.Z)pcall(function()j.CFrame=CFrame.new(P)j.AssemblyLinearVelocity=Vector3.zero j.AssemblyAngularVelocity=Vector3.zero end)if Qm>0 then task.wait(Qm)end local u=os.clock()while os.clock()-u<Em do if os.clock()<o then break end if not l.Parent or not l.Enabled then break end pcall(function()fireproximityprompt(l)end)task.wait(Bm)end Ff[l]=true if em then pcall(function()local l=em.Position j.CFrame=CFrame.new(Vector3.new(l.X,x,l.Z))j.AssemblyLinearVelocity=Vector3.zero j.AssemblyAngularVelocity=Vector3.zero end)end om=false rm=false z.Text="\230\173\163\229\156\168\229\175\187\230\137\190\229\156\176\228\184\139\229\159\142\229\146\140\229\174\157\231\174\177"end local function Jf(l,p)local j=Instance.new(l)for l,p in next,p do j[l]=p end return j end local function Sf(l,p)local j=Instance.new("UICorner")j.CornerRadius=p and UDim.new(0,p)or UDim.new(1,0)j.Parent=l return l end local function hf(l,p,j)local n=Instance.new("UIStroke")n.Thickness=p n.Transparency=j n.Color=Color3.new(1,1,1)n.ApplyStrokeMode=Enum.ApplyStrokeMode.Border n.Parent=l return l end local Cf=false local of=""local af=nil local Af=((function()local l="https://raw.githubusercontent.com/jiuyijiuyijiuyi91/UIKu/refs/heads/main/ui.lua"local p="https://raw.githubusercontent.com/jiuyijiuyijiuyi91/XJW666/refs/heads/main/%E7%BE%A4%E5%8F%8B%E5%88%86%E4%BA%AB.png"local n=nil pcall(function()local p=nil if type(readfile)=="function"then local l,j=pcall(readfile,"Aero_ui.lua")if l and(type(j)=="string"and#j>1000)then p=j end end if not p then local j,n=pcall(function()return game:HttpGet(l)end)if j and(type(n)=="string"and#n>1000)then p=n end end if not p then return end local j=loadstring(p)if not j then return end local M,X=pcall(j)if M and(type(X)=="table"and type(X.CreateWindow)=="function")then n=X end end)if type(n)~="table"or type(n.CreateWindow)~="function"then return nil end local M="Dark"do local l={Name="Aurora";Accent=Color3.fromHex("#81A1C1");Background=Color3.fromHex("#1C222B");Dialog=Color3.fromHex("#2B303B"),Outline=Color3.fromHex("#3E4755"),Text=Color3.fromHex("#E0F7FA"),Placeholder=Color3.fromHex("#7A8699");Button=Color3.fromHex("#2B303B"),Icon=Color3.fromHex("#88C0D0");Toggle=Color3.fromHex("#81A1C1");ToggleBar=Color3.fromHex("#3E4755");Checkbox=Color3.fromHex("#81A1C1");CheckboxIcon=Color3.fromHex("#1C222B");Slider=Color3.fromHex("#81A1C1"),SliderThumb=Color3.fromHex("#88C0D0")}local p=pcall(function()n:AddTheme(l)end)if not p then pcall(function()n.AddTheme(l)end)end if type(n.Themes)=="table"and n.Themes.Aurora then M="Aurora"end end local function X()local l,j=pcall(function()local l=getcustomasset or getsynasset if type(l)~="function"or type(writefile)~="function"then return nil end local j="DrillBg.png"local n=true if type(isfile)=="function"and type(readfile)=="function"then local l,p=pcall(isfile,j)if l and p then local l,p=pcall(function()return#readfile(j)end)if l and(type(p)=="number"and p>1000)then n=false end end end if n then local l=game:HttpGet(p)if type(l)~="string"or#l<1000 then return nil end writefile(j,l)end return l(j)end)if l and(type(j)=="string"and j~="")then return j end return nil end local P=X()local O={bg=Color3.fromRGB(24,24,29),text=Color3.fromRGB(245,247,252),sub=Color3.fromRGB(176,184,200);good=Color3.fromRGB(52,211,153);bad=Color3.fromRGB(240,86,92),white=Color3.new(1,1,1)}local u={Title="\233\146\187\230\142\162\229\136\183\230\160\184\229\191\131",Icon="pickaxe";IconThemed=true,Author="XJW",Folder="AeroDrill";SideBarWidth=180;Size=UDim2.fromOffset(520,380);Transparent=true;Theme=M;Resizable=true,BackgroundImageTransparency=.35;OpenButton={Title="\233\146\187\230\142\162\229\136\183\230\160\184\229\191\131";CornerRadius=UDim.new(1,0),StrokeThickness=3,Enabled=true,Draggable=true,OnlyMobile=false,Scale=.9;Color=ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.fromHex("5E81AC")),ColorSequenceKeypoint.new(1,Color3.fromHex("88C0D0"))})}}if P then u.Background=P end local q=n:CreateWindow(u)pcall(function()local l=q.UIElements and q.UIElements.Main if not l then return end local p=l:FindFirstChild("RainbowStroke")if p then p:Destroy()end if not l:FindFirstChildOfClass("UICorner")then local p=Instance.new("UICorner")p.CornerRadius=UDim.new(0,16)p.Parent=l end local n=Instance.new("UIStroke")n.Name="RainbowStroke"n.Thickness=1.5 n.Transparency=.15 n.Color=Color3.new(1,1,1)n.ApplyStrokeMode=Enum.ApplyStrokeMode.Border n.LineJoinMode=Enum.LineJoinMode.Round n.Parent=l local M=Instance.new("UIGradient")M.Name="GlowEffect"M.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.fromHex("2E3440"));ColorSequenceKeypoint.new(.3,Color3.fromHex("434C5E"));ColorSequenceKeypoint.new(.6,Color3.fromHex("81A1C1")),ColorSequenceKeypoint.new(1,Color3.fromHex("88C0D0"))})M.Rotation=0 M.Parent=n local X=Instance.new("UIStroke")X.Name="OuterGlow"X.Thickness=8 X.Transparency=.85 X.Color=Color3.fromHex("88C0D0")X.ApplyStrokeMode=Enum.ApplyStrokeMode.Border X.Parent=l j.Heartbeat:Connect(function()if n.Parent==nil then return end M.Rotation=((tick()*50))%360 end)end)local F=q:Tab({Title="\228\184\187\232\166\129";Icon="house"})local R=F:Section({Title="\232\135\170\229\138\168\229\136\183\230\160\184\229\191\131"})local s=false local J=F:Toggle({Title="\232\135\170\229\138\168\229\136\183\230\160\184\229\191\131",Desc="\230\142\167\229\136\182\232\135\170\229\138\168\232\183\145\229\155\190\228\184\142\229\188\128\231\174\177",Value=f.core and true or false;Callback=function(l)if s then return end if af then af(l==true)end end})local function S(l)if not J then return end s=true pcall(function()J:SetValue(l)end)s=false end local h=F:Paragraph({Title="\232\191\144\232\161\140\231\138\182\230\128\129",Desc="\229\183\178\229\133\179\233\151\173"})task.delay(.6,function()pcall(function()q:Close()end)end)local C="\229\183\178\229\133\179\233\151\173"z=setmetatable({},{__index=function(l,p)if p=="Text"then return C end end,__newindex=function(l,p,j)if p=="Text"then C=j pcall(function()h:SetDesc(tostring(j))end)end end})local a="\229\183\178\229\137\141\229\190\1280.0%\232\183\175\231\168\139"L=setmetatable({},{__index=function(l,p)if p=="Text"then return a end if p=="Visible"then return false end end;__newindex=function(l,p,j)if p=="Text"then a=j elseif p=="Visible"then progressVisible=j==true end end})local A=Instance.new("BindableEvent")local e={Text=f.core and"\229\136\183\230\160\184\229\191\131:\229\188\128"or"\229\136\183\230\160\184\229\191\131:\229\133\179";BackgroundColor3=f.core and O.bad or O.good}local y=setmetatable({Activated=A.Event},{__index=e;__newindex=function(l,p,j)e[p]=j if p=="Text"then S((tostring(j)):find("\229\188\128")~=nil)end end})local G=Instance.new("BindableEvent")local v={Activated=G.Event}local K=Instance.new("BindableEvent")local E=setmetatable({Destroying=K.Event},{__index={Destroy=function(l)pcall(function()q:Destroy()end)K:Fire()end}})local function Q(l)if Cf then return end if os.clock()<o then return end if C~=l then z.Text=l end of=l end return{gui=E,mainBtn=y,closeBtn=v,C=O,setStatus=Q;lockEnd=function()Cf=true end}end))()local ef=Af and Af.gui local yf=Af and Af.mainBtn local Gf=Af and Af.closeBtn local vf=Af and Af.setStatus local Kf=Af and Af.lockEnd local Ef=Af and Af.C if not ef then return end local Qf=nil local Tf=nil local function gf(l)Qf=nil Tf=nil task.spawn(function()Qf=l:WaitForChild("HumanoidRootPart",5)Tf=l:WaitForChild("Humanoid")Tf.Died:Connect(function()Qf=nil Tf=nil m=nil c=nil K=false Am=nil em=nil end)end)end O.CharacterAdded:Connect(function(l)if not om then workspace.Gravity=a end gf(l)end)if O.Character then gf(O.Character)end local function Bf(l)local p=O.Character if not p then return end for p,j in ipairs(p:GetDescendants())do if j:IsA("BasePart")then j.CanCollide=not l end end end local function Yf()K=false rm=false om=true im=os.clock()pcall(function()Cf=true z.Text=string.format("\230\173\163\229\156\168\232\191\148\229\155\158\229\164\167\229\142\133\239\188\140\230\156\172\230\172\161\229\183\178\230\148\182\232\142\183%d\228\184\170\230\176\180\230\153\182",F.relic)end)task.spawn(function()while not G do K=false om=true im=os.clock()pcall(function()z.Text=string.format("\230\173\163\229\156\168\232\191\148\229\155\158\229\164\167\229\142\133\239\188\140\230\156\172\230\172\161\229\183\178\230\148\182\232\142\183%d\228\184\170\230\176\180\230\153\182",F.relic)end)task.wait(.1)end end)if am then am:Disconnect()am=nil end if E then E:Disconnect()E=nil Bf(false)end workspace.Gravity=a pcall(function()z.Text="\232\191\148\229\155\158\229\164\167\229\142\133"end)pcall(function()local l={[1]={}};(game:GetService("ReplicatedStorage")).Packages._Index["sleitnick_knit@1.4.6"].knit.Services.PlayerService.RF.SaveGear:InvokeServer(unpack(l))end)end local function Hf(p)for l,j in ipairs(l:GetPlayers())do local n=j.Character if n then if p==n then return true end if p:IsDescendantOf(n)then return true end end end return false end local xf=false local function rf()local l=nil for p,j in ipairs(workspace:GetDescendants())do if j:IsA("BasePart")and j.Name:find("Track",1,true)then local p=j.Size.X>j.Size.Z and j.Size.X or j.Size.Z if p>=100 then if not l or p>((l.Size.X>l.Size.Z and l.Size.X or l.Size.Z))then l=j end end end end return l end local function Vf()if not Qf or not Tf then return end if not xf then local l=rf()if l then x=(l.Position.Y-((l.Size.Y*.5+3))*1.78)+1 xf=true end end d=Qf.Position K=true z.Text="\230\173\163\229\156\168\229\175\187\230\137\190\229\156\176\228\184\139\229\159\142\229\146\140\229\174\157\231\174\177"Qf.AssemblyLinearVelocity=Vector3.new(0,0,0)Qf.AssemblyAngularVelocity=Vector3.new(0,0,0)local l=a workspace.Gravity=0 local p=0 E=j.Heartbeat:Connect(function()local l=os.clock()if l-p<.15 then return end p=l Bf(true)if Qf and(q and(not om and(not rm and B()==2)))then local l=Qf.Position if math.abs(l.Y-x)>.1 then pcall(function()Qf.CFrame=CFrame.new(Vector3.new(l.X,x,l.Z))Qf.AssemblyLinearVelocity=Vector3.zero Qf.AssemblyAngularVelocity=Vector3.zero end)end end end)local n=Vector3.new(1,0,0)local M=Vector3.new(Qf.Position.X,x,U)Qf.CFrame=CFrame.lookAt(M,M+n)local X=V local P=Qf.CFrame local u=Qf.Position.X local L=os.clock()local R=0 while K and(not rm and(Qf and q))do if om then task.wait(.05)continue end local l=nil pcall(function()local p=Vector3.new(Qf.Position.X,x,U)for j,n in ipairs(workspace:GetDescendants())do if l==nil and(n.Name=="RelicVisual"and not F.relicSeen[n])then local j,M=pcall(function()return n:IsA("BasePart")and n.Position or(n:GetPivot()).Position end)if j and(M and((M-p)).Magnitude<278)then l=n end end end end)if l then F.relicSeen[l]=true F.relic=F.relic+1 K=false rm=true om=true z.Text="\230\163\128\230\181\139\229\136\176\230\176\180\230\153\182\239\188\140\228\188\152\229\133\136\228\188\160\233\128\129"for p=1,8,1 do local j,n=pcall(function()return l:IsA("BasePart")and l.Position or(l:GetPivot()).Position end)if j and n then pcall(function()Qf.CFrame=CFrame.new(Vector3.new(n.X+.78,n.Y+1.78,n.Z))Qf.AssemblyLinearVelocity=Vector3.zero Qf.AssemblyAngularVelocity=Vector3.zero end)end task.wait(.078)if l.Parent==nil then break end end om=false rm=false K=true pcall(function()Qf.CFrame=CFrame.new(Vector3.new(Qf.Position.X,x,U))Qf.AssemblyLinearVelocity=Vector3.zero Qf.AssemblyAngularVelocity=Vector3.zero end)continue end local p=Vector3.new(Qf.Position.X,x,U)vf("\230\173\163\229\156\168\229\175\187\230\137\190\229\156\176\228\184\139\229\159\142\229\146\140\229\174\157\231\174\177")local j,M,R,f=pcall(jf)if not j then M,R,f=nil,nil,nil end if R and M then K=false pcall(function()Qf.AssemblyLinearVelocity=Vector3.zero Qf.AssemblyAngularVelocity=Vector3.zero end)dm[M]=true mm[R]=true Lf(R)break elseif f then K=false pcall(function()Qf.AssemblyLinearVelocity=Vector3.zero Qf.AssemblyAngularVelocity=Vector3.zero end)Lf(f)break end local s=ff(p,n)if s then sf(s)break end local J=X local h=Vector3.new(p.X+J,x,U)Qf.CFrame=CFrame.lookAt(h,h+n)if h.X>u+5 then u=h.X L=os.clock()P=CFrame.lookAt(h,h+n)S=P end if Qf.Position.X>=Y then workspace.Gravity=0 K=false pcall(function()Qf.CFrame=CFrame.new(Vector3.new(Y+7.891,x,U))Qf.AssemblyLinearVelocity=Vector3.zero Qf.AssemblyAngularVelocity=Vector3.zero end)local l=O.Character local p=l and l:FindFirstChild("HumanoidRootPart")if not p then break end Kf()z.Text="\229\136\176\232\190\190\231\187\136\231\130\185\239\188\140\230\173\163\229\156\168\232\135\170\230\157\128\232\191\148\229\155\158\232\135\179\229\164\167\229\142\133"Yf()break end local C=nil local o=nil local a=math.huge for l,p in ipairs(workspace:GetDescendants())do if not xm[p]and((p:IsA("BasePart")or p:IsA("Model")))then if tm(p.Name)or(p.Parent and tm(p.Parent.Name))then local l,j=pcall(function()return p:IsA("BasePart")and p.Position or(p:GetPivot()).Position end)if l and j then local l=j-Qf.Position local n=l.Magnitude n=l.Magnitude if n<a then a=n C=p o=j end end end end end if C and os.clock()>=km then local l=0 if Qf then l=(Qf.Position.X/Y)*100 end if l<8 then xm[C]=true z.Text="\229\176\143\228\186\1428%\232\183\175\231\168\139\229\156\176\228\184\139\229\159\142\230\151\160\230\156\170\233\148\129\229\174\154\229\174\157\231\174\177\239\188\140\233\128\137\230\139\169\230\151\160\232\167\134"else km=os.clock()+1.5 local l=n:Cross(Vector3.new(0,1,0))local p=((o-Qf.Position)):Dot(l)local j=p>0 and l or-l rm=true z.Text="\229\183\178\230\137\190\229\136\176\229\156\176\228\184\139\229\159\142\239\188\140\230\173\163\229\156\168\229\175\187\230\137\190\229\174\157\231\174\177"local M=nil local X={}for l,p in ipairs(t)do table.insert(X,{p,0})if l==2 then table.insert(X,{p;278})table.insert(X,{p;-278})end end for l,p in ipairs(X)do local X,P=p[1],p[2]local O=(o+j*X)+n*P local u=Vector3.new(O.X,x,O.Z)pcall(function()Qf.CFrame=CFrame.lookAt(u,u+n)Qf.AssemblyLinearVelocity=Vector3.zero Qf.AssemblyAngularVelocity=Vector3.zero end)task.wait(W)local q,z,L=jf()M=L if M then if nf(o,900)>=2 then break end elseif Um(u,C)then break end end if M then local l=K Lf(M)if l and q then K=true rm=false om=false if Qf then pcall(function()local l=Qf.Position Qf.CFrame=CFrame.new(Vector3.new(l.X,x,U))Qf.AssemblyLinearVelocity=Vector3.zero Qf.AssemblyAngularVelocity=Vector3.zero end)end end end xm[C]=true rm=false vf("\230\173\163\229\156\168\229\175\187\230\137\190\229\156\176\228\184\139\229\159\142\229\146\140\229\174\157\231\174\177")if not K then break end end end task.wait(i)end workspace.Gravity=l if E then E:Disconnect()E=nil Bf(false)end K=false rm=false em=nil om=false end local kf=0 local tf=nil pcall(function()tf=game:GetService("VirtualInputManager")end)local Wf=0 local Uf={}local function Zf(l)if l:IsA("GuiObject")then if not l.Visible then return false end if l.AbsoluteSize.X<4 or l.AbsoluteSize.Y<4 then return false end if l.AbsolutePosition.X<-40 or l.AbsolutePosition.Y<-40 then return false end if l.TextTransparency and l.TextTransparency>=1 then return false end end local p=l.Parent while p and p~=game do if p:IsA("GuiObject")then if not p.Visible then return false end if p.AbsoluteSize.X<4 or p.AbsoluteSize.Y<4 then return false end elseif p:IsA("ScreenGui")then if not p.Enabled then return false end end p=p.Parent end return true end local function wf(l)return((l:IsA("TextLabel")or l:IsA("TextButton")))and(l.Text~=""and Zf(l))end local function Df(l,p)if not tf then return false end local j=math.floor(l)local n=math.floor(p)+46 local M=pcall(function()tf:SendMouseButtonEvent(j,n,0,true,game,1)end)if not M then return false end task.wait(.04)pcall(function()tf:SendMouseButtonEvent(j,n,0,false,game,1)end)return true end local If,df=800,360 local function mf(l,p)local j=u.ViewportSize return Df((l/If)*j.X,(p/df)*j.Y)end local function cf(l,p)if not tf then return false end local j=math.floor(l)local n=math.floor(p)local M=pcall(function()tf:SendMouseButtonEvent(j,n,0,true,game,1)end)if not M then return false end task.wait(.04)pcall(function()tf:SendMouseButtonEvent(j,n,0,false,game,1)end)return true end local function bf()local l={}local p=O:FindFirstChild("PlayerGui")if p then table.insert(l,p)end if hui then table.insert(l,hui)end if CoreGui then table.insert(l,CoreGui)end return l end local Nf=0 local lp=nil local function pp()if lp and os.clock()-Nf<.36 then return lp end Nf=os.clock()local l={}for p,j in ipairs(bf())do pcall(function()for p,j in ipairs(j:GetDescendants())do if j:IsA("TextLabel")or j:IsA("TextButton")then local p=j.Text if p and(p~=""and Zf(j))then l[#l+1]={obj=j,text=p}end end end end)end lp=l return l end local function jp(l)for p,j in ipairs(pp())do for l,p in ipairs(l)do if string.find(j.text,p,1,true)then return j.obj end end end return nil end local function np(l)for p,j in ipairs(pp())do local n=string.match(j.text,"^%s*(.-)%s*$")or j.text for l,p in ipairs(l)do if n==p then return j.obj end end end return nil end local function Mp()local l=jp({"\229\164\177\229\142\187\232\163\133\229\164\135","Lose Gear"})if l then local p=l.AbsolutePosition+l.AbsoluteSize*.5 return Df(p.X,p.Y)end local p=np({"\232\191\148\229\155\158\229\164\167\229\142\133","Return to Lobby"})if p then local l=p.AbsolutePosition+p.AbsoluteSize*.5 return Df(l.X,l.Y)end return mf(509,164)end local function Xp()if os.clock()<o then return end if os.clock()-Wf<.6 then return end local l=jp({"\232\191\148\229\155\158\229\164\167\229\142\133\239\188\159";"Return to Lobby?","\230\152\175\229\144\166\232\191\148\229\155\158\229\164\167\229\142\133";"\229\164\177\229\142\187\232\163\133\229\164\135";"Lose Gear"})if not l then l=np({"\232\191\148\229\155\158\229\164\167\229\142\133";"Return to Lobby"})end if l and not((Uf[l]and os.clock()<Uf[l]))then o=os.clock()+1.78 z.Text="\230\173\163\229\156\168\232\191\148\229\155\158\229\164\167\229\142\133"Uf[l]=os.clock()+2 Wf=os.clock()cf(603,72)Mp()return true end return false end C=Xp task.spawn(function()while not G do task.wait(.1)if q then pcall(function()Xp()end)end end end)local function Pp(l)for p,j in ipairs(pp())do for l,p in ipairs(l)do if string.find(j.text,p,1,true)then return j.obj end end end return nil end local function Op()local l=Pp({"\231\187\147\230\157\159\228\188\154\232\175\157","End Session"})if l then local p=l.AbsolutePosition+l.AbsoluteSize*.5 return Df(p.X,p.Y)end return mf(282,220)end local function up()if os.clock()-Wf<.6 then return false end local l=Pp({"\228\189\160\230\150\173\229\188\128\232\191\158\230\142\165\228\186\134","You Disconnected";"\231\173\137\231\173\137\239\188\129\228\189\160\231\161\174\229\174\154\229\144\151","Wait! Are you sure";"\228\188\160\233\128\129\229\136\176\228\184\138\228\184\128\229\177\128\230\184\184\230\136\143","teleport to your last game"})if l and not((Uf[l]and os.clock()<Uf[l]))then Uf[l]=os.clock()+2 Wf=os.clock()Op()z.Text="\230\173\163\229\156\168\229\143\150\230\182\136\233\135\141\230\150\176\232\191\158\230\142\165"return true end return false end local function qp()for l,p in ipairs(bf())do local j,n=pcall(function()for l,p in ipairs(p:GetDescendants())do if p:IsA("TextLabel")or p:IsA("TextButton")then local l=p.Text if l and l~=""then if string.find(l,"\228\189\160\230\150\173\229\188\128\232\191\158\230\142\165\228\186\134",1,true)or string.find(l,"You Disconnected",1,true)then return true end end end end return false end)if j and n then return true end end return false end local zp=false local function Lp()if zp then return end zp=true task.spawn(function()while not G do task.wait(.3)if B()~=1 then continue end if not qp()then continue end local l=os.clock()while os.clock()-l<8 do task.wait(.1)if not qp()then break end end if qp()then continue end if q and not G then z.Text="\230\150\185\230\161\136\228\184\128\239\188\154\230\150\173\231\186\191\230\150\135\230\156\172\229\183\178\230\182\136\229\164\177\239\188\140\233\135\141\230\150\176\232\176\131\231\148\168\232\191\156\231\168\139"Fm()end end end)end local Fp=0 local function Rp()local l=jp({"Skip Cutscene","\232\183\179\232\191\135\232\191\135\229\156\186\229\138\168\231\148\187","\232\183\179\232\191\135\229\138\168\231\148\187";"\232\183\179\232\191\135\232\191\135\229\156\186","\232\183\179\232\191\135\229\137\167\230\131\133"})if l then local p=l.AbsolutePosition+l.AbsoluteSize*.5 return Df(p.X,p.Y)end return mf(669,332)end local function fp()if os.clock()-Fp<.6 then return false end local l=jp({"Skip Cutscene";"\232\183\179\232\191\135\232\191\135\229\156\186\229\138\168\231\148\187";"\232\183\179\232\191\135\229\138\168\231\148\187","\232\183\179\232\191\135\232\191\135\229\156\186";"\232\183\179\232\191\135\229\137\167\230\131\133"})if l and not((Uf[l]and os.clock()<Uf[l]))then Uf[l]=os.clock()+2 Fp=os.clock()Rp()return true end return false end local sp=0 local Jp=false local function Sp()return Pp({"Teleport failed","You stayed in this server"})~=nil end local function hp(l,p)local j=game:GetService("TeleportService")local n,M=pcall(function()j:Teleport(l,O)end)if n then z.Text=p return true end local X=tostring(M)if string.find(X,"restricted place",1,true)or string.find(X,"Verify Teleport",1,true)then z.Text="\232\162\171Roblox\230\139\166\230\136\170\239\188\154\232\175\183\229\133\179\233\151\173Verify Teleports"return false end z.Text="\229\136\135\230\141\162\229\164\177\232\180\165\239\188\154"..X return false end local function Cp()if os.clock()-sp<1.5 then return end sp=os.clock()task.spawn(function()local l=game.JobId local p=game.PlaceId local j=game:GetService("TeleportService")z.Text="\230\173\163\229\156\168\233\135\141\232\191\158\229\189\147\229\137\141\230\156\141\229\138\161\229\153\168"task.spawn(function()while not G do if game.JobId~=l or game.PlaceId~=p then break end pcall(function()j:TeleportToPlaceInstance(game.PlaceId,game.JobId,O)end)task.wait(0)end end)task.wait(.178)if G or game.JobId~=l or game.PlaceId~=p then return end hp(H,"\230\173\163\229\156\168\229\176\157\232\175\149\229\136\135\230\141\162\232\135\179\233\146\187\230\142\162\232\135\179\229\156\176\231\144\131")task.wait(3.8)if G or game.JobId~=l or game.PlaceId~=p then return end while not G do z.Text="\230\173\163\229\156\168\233\135\141\232\191\158\229\189\147\229\137\141\230\156\141\229\138\161\229\153\168"pcall(function()j:TeleportToPlaceInstance(game.PlaceId,game.JobId,O)end)task.wait(2)if game.JobId~=l or game.PlaceId~=p then return end end end)end local function op()if Jp then return end Jp=true task.spawn(function()local l=false local p=0 while not G do task.wait(.38)local j=O.Character local n=j and j:FindFirstChild("HumanoidRootPart")if n then l=true p=0 elseif l then if p==0 then p=os.clock()end if os.clock()-p>=6 then p=os.clock()z.Text="\232\167\146\232\137\178\228\184\162\229\164\177\239\188\140\229\133\136\229\136\135\230\140\135\229\174\154\230\156\141"Cp()end end if Sp()then z.Text="\230\163\128\230\181\139\229\136\176\228\188\160\233\128\129\229\164\177\232\180\165\230\150\135\230\156\172\239\188\140\229\133\136\229\136\135\230\140\135\229\174\154\230\156\141"Cp()end end end)task.spawn(function()local l=nil pcall(function()l=game:GetService("CoreGui")end)repeat task.wait()until l and l:FindFirstChild("RobloxPromptGui")local p=nil pcall(function()p=l.RobloxPromptGui:FindFirstChild("promptOverlay")end)if not p then return end local j=game:GetService("VirtualInputManager")p.ChildAdded:Connect(function(l)if l.Name=="ErrorPrompt"then while not G do pcall(function()j:SendMouseButtonEvent(478,250,0,true,game,1)j:SendMouseButtonEvent(478,250,0,false,game,1)end)task.wait(0)end end end)end)end local ap=0 local function Ap()if os.clock()-ap<2 then return false end local l=Pp({"Would you like to buy";"\228\189\160\230\131\179\232\180\173\228\185\176";"\232\180\173\228\185\176\230\173\164";"Purchase","Buy it now";"\231\171\139\229\141\179\232\180\173\228\185\176"})if l then ap=os.clock()return true end return false end local function ep()task.spawn(function()while not G do task.wait(.4)Ap()end end)end local function yp()v=task.spawn(function()while not G do kf=os.clock()if not q then task.wait(.1)continue end if om then task.wait(.05)continue end if B()==1 then up()if Qf then if Qf.Position.Z>=w then if os.clock()>=b then b=os.clock()+1 local l=jp({"\231\166\187\229\188\128\233\152\159\228\188\141";"Leave Party";"Leave Team","Leave Squad"})if l then vf("\230\173\163\229\156\168\229\188\128\229\167\139\230\184\184\230\136\143")end local p=qm()local j,n=nil,nil if p and not l then j,n=zm(Qf.Position,p)elseif not p then j,n=um(Qf.Position,l and 1 or 2)end if j then local l=(n and n.Position)or(j:GetPivot()).Position local p=l-Vector3.new(0,3,0)pcall(function()Qf.CFrame=CFrame.new(p)Qf.AssemblyLinearVelocity=Vector3.zero Qf.AssemblyAngularVelocity=Vector3.zero end)c=p fm()end end end end task.wait(.078)elseif B()==2 then fp()Xp()if om and os.clock()-im>8 then om=false rm=false end if not K and(not rm and not om)then Vf()end task.wait(.1)else task.wait(.2)end end end)end local function Gp()am=j.Heartbeat:Connect(function()if G or not q or om or rm then return end if B()~=2 then return end local l=os.clock()if l-Sm<hm then return end Sm=l local p,j,n,M=pcall(jf)if not p then return end if n then K=false pcall(function()if Qf then Qf.AssemblyLinearVelocity=Vector3.zero Qf.AssemblyAngularVelocity=Vector3.zero end end)dm[j]=true mm[n]=true Lf(n)elseif M then K=false pcall(function()if Qf then Qf.AssemblyLinearVelocity=Vector3.zero Qf.AssemblyAngularVelocity=Vector3.zero end end)Lf(M)end end)end local function vp()local l=S or h if not l then return end local p=O.Character local j=p and p:FindFirstChild("HumanoidRootPart")if not j then return end pcall(function()j.CFrame=l j.AssemblyLinearVelocity=Vector3.zero j.AssemblyAngularVelocity=Vector3.zero end)end local Kp=nil local function Ep()if Kp then Kp:Disconnect()Kp=nil end Kp=j.Heartbeat:Connect(function()if not q or G then return end pcall(function()local l=O.Character local p=l and l:FindFirstChildOfClass("Humanoid")if p and p.Sit then p.Sit=false p.Jump=true end end)pcall(function()local l=O.Character local p=l and l:FindFirstChild("HumanoidRootPart")if p and not om then local l=p.Position.X local j=S or h if not j or l>j.Position.X+.1 then S=p.CFrame end end end)if kf>0 and os.clock()-kf>3 then kf=os.clock()yp()Gp()end end)end local function Qp()q=true m=nil c=nil K=false Am=nil em=nil local l=O.Character local p=l and l:FindFirstChild("HumanoidRootPart")if not h and p then h=p.CFrame end if B()~=1 then vp()end yf.Text="\229\136\183\230\160\184\229\191\131:\229\188\128"yf.BackgroundColor3=Ef.bad f.core=true J()z.Text="\229\183\178\229\188\128\229\144\175"yp()Gp()Ep()op()Lp()ep()end local function Tp()q=false m=nil c=nil K=false om=false Am=nil em=nil v=nil if am then am:Disconnect()am=nil end if E then E:Disconnect()E=nil Bf(false)end kf=0 if Kp then Kp:Disconnect()Kp=nil end workspace.Gravity=a>1 and a or 196.2 if Qf then pcall(function()Qf.AssemblyLinearVelocity=Vector3.zero Qf.AssemblyAngularVelocity=Vector3.zero end)local l=O.Character local p=RaycastParams.new()p.FilterType=Enum.RaycastFilterType.Exclude p.FilterDescendantsInstances=l and{l}or{}local j=workspace:Raycast(Qf.Position+Vector3.new(0,0,0),Vector3.new(0,600,0),p)local n=nil if not j then n=workspace:Raycast(Qf.Position,Vector3.new(0,-600,0),p)end if j then pcall(function()Qf.CFrame=CFrame.new(j.Position+Vector3.new(0,3,0))end)elseif n then pcall(function()Qf.CFrame=CFrame.new(n.Position+Vector3.new(0,3,0))end)end if Tf then pcall(function()Tf:ChangeState(Enum.HumanoidStateType.GettingUp)end)end end if B()~=1 then vp()end yf.Text="\229\136\183\230\160\184\229\191\131:\229\133\179"yf.BackgroundColor3=Ef.good f.core=false J()z.Text="\229\183\178\229\133\179\233\151\173"end af=function(l)if l then if not q then Qp()end elseif q then Tp()end end yf.Activated:Connect(function()if q then Tp()else Qp()end end)Gf.Activated:Connect(function()G=true Tp()pcall(function()ef:Destroy()end)end)ef.Destroying:Connect(function()G=true Tp()end)task.spawn(function()local l=""while not G do task.wait(.1)if L then if B()==2 then if not L.Visible then L.Visible=true end local p=0 if Qf then p=Qf.Position.X end local j=(p/Y)*100 if j<0 then j=0 end if j>100 then j=100 end local n=string.format("\229\183\178\229\137\141\229\190\128%.1f%%\232\183\175\231\168\139",j)if n~=l then l=n L.Text=n end elseif L.Visible then L.Visible=false end end end end)task.spawn(function()local l=os.clock()while not G do task.wait(.5)local p=O.Character local j=p and p:FindFirstChild("HumanoidRootPart")local n=p and p:FindFirstChildOfClass("Humanoid")if j and n then break end if os.clock()-l>=20 then z.Text="\232\167\146\232\137\178\230\168\161\229\158\139\230\156\170\229\138\160\232\189\189\239\188\140\229\136\135\229\136\176\229\144\140\230\184\184\230\136\143\230\156\141\229\138\161\229\153\168"Cp()task.wait(6)l=os.clock()end end end)task.spawn(function()if f.core then if not q then Qp()end else z.Text="\229\183\178\229\133\179\233\151\173"end end) end)(...)
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local MarketplaceService = game:GetService("MarketplaceService")
+local TweenService = game:GetService("TweenService")
+local VirtualInputManager
+pcall(function()
+	VirtualInputManager = game:GetService("VirtualInputManager")
+end)
+
+local LP = Players.LocalPlayer
+local camera = workspace.CurrentCamera
+local scriptRunning = false
+local statusText
+local progressText = nil
+local frag = { relic = 0, relicSeen = {}, rare = { VoidChest = true, DiamondChest = true, GoldChest = true } }
+
+local CFG_PATH = "DrillAutoConfig.txt"
+local cfg = { core = true, loaded = false }
+
+local function cfgLoad()
+	pcall(function()
+		if type(isfile) ~= "function" or not isfile(CFG_PATH) then return end
+		local raw = readfile(CFG_PATH)
+		if type(raw) ~= "string" then return end
+		cfg.loaded = true
+		for k, v in string.gmatch(raw, "([%w_]+)=([01])") do
+			if k == "core" then cfg.core = v == "1" end
+		end
+	end)
+end
+
+local function cfgSave()
+	pcall(function()
+		if type(writefile) ~= "function" then return end
+		writefile(CFG_PATH, string.format("core=%d\n", cfg.core and 1 or 0))
+	end)
+end
+
+cfgLoad()
+local farCF = nil
+local archiveCF = nil
+local lobbyGuardRef = nil
+local lobbyLockUntil = 0
+local defaultGravity = workspace.Gravity
+if defaultGravity <= 1 then defaultGravity = 196.2 end
+
+local function setAllPromptDurationZero()
+	for _, prompt in ipairs(workspace:GetDescendants()) do
+		if prompt:IsA("ProximityPrompt") then
+			prompt.HoldDuration = 0
+		end
+	end
+end
+
+local function hideLoading()
+	pcall(function()
+		local targets = {}
+		local okCg, cg = pcall(function() return game:GetService("CoreGui") end)
+		if okCg and cg then table.insert(targets, cg) end
+		local okHui, hui = pcall(function() return gethui and gethui() end)
+		if okHui and hui then table.insert(targets, hui) end
+		table.insert(targets, LP:FindFirstChild("PlayerGui"))
+		for _, root in ipairs(targets) do
+			if root then
+				for _, obj in ipairs(root:GetDescendants()) do
+					if obj:IsA("ScreenGui") then
+						local n = string.lower(obj.Name)
+						if string.find(n, "loading", 1, true) or string.find(n, "pause", 1, true) then
+							obj.Enabled = false
+						end
+					end
+				end
+			end
+		end
+	end)
+end
+
+local lastPromptScan = 0
+
+RunService.Heartbeat:Connect(function()
+	local now = os.clock()
+	if now - lastPromptScan < 0.5 then return end
+	lastPromptScan = now
+	pcall(hideLoading)
+	if not scriptRunning then return end
+	pcall(setAllPromptDurationZero)
+end)
+
+setAllPromptDurationZero()
+
+local dead = false
+local runLoop = nil
+local moveActive = false
+local noclipConn = nil
+
+local SERVER_1 = "钻探至地球核心"
+local SERVER_2 = "地球"
+local currentServerName = ""
+
+local function srvMode()
+	local raw = currentServerName
+	if not raw or raw == "" then return 0 end
+	local clean = raw:gsub("\226\128\139", ""):gsub("\194\160", " "):gsub("\227\128\128", " ")
+	clean = string.match(clean, "^%s*(.-)%s*$") or clean
+	if clean == SERVER_2 then return 2 end
+	if string.find(clean, SERVER_1, 1, true) then return 1 end
+	return 0
+end
+
+task.spawn(function()
+	pcall(function()
+		local info = MarketplaceService:GetProductInfo(game.PlaceId)
+		currentServerName = info.Name
+	end)
+end)
+
+local TARGET_X = 35537.891
+local TARGET_PLACE_ID = 101906032112547
+local FIX_START_Y = 102.41
+local STEP_DIST = 7.891
+local MOVE_CHUNK = 80
+local MOVE_CHUNK_WAIT = 0.1
+local MOVE_SPEED = 441.0584
+local GATE_STEPS = { 378.91, 520.1314, 666.66 }
+local GATE_STEP_GAP = 0.78
+
+local LOCK_Z = -770.78
+local ROTATE_DELAY = 0.178
+local Z_LIMIT = -74
+local CALL_GAP = 0.0178
+local CHECK_RANGE = 5
+local startPos = nil
+local currentPoint = nil
+local lockedPos = nil
+local nextTouchSearch = 0
+
+local pointList = {
+	{
+		pos = Vector3.new(52.46, 2.67, -63.39),
+		callback = function()
+			local args = {
+				[1] = workspace.Lobby.Drills.Model:GetChildren()[2].QueueSpot,
+				[2] = 1,
+				[3] = "Earth",
+				[4] = true,
+				[5] = false
+			}
+			ReplicatedStorage.Packages._Index["sleitnick_knit@1.4.6"].knit.Services.TeleportManagerService.RF.CreatedZone:InvokeServer(unpack(args))
+		end
+	},
+	{
+		pos = Vector3.new(17.46, 2.67, -63.39),
+		callback = function()
+			local args = {
+				[1] = workspace.Lobby.Drills.Model.Model.QueueSpot,
+				[2] = 1,
+				[3] = "Earth",
+				[4] = true,
+				[5] = false
+			}
+			ReplicatedStorage.Packages._Index["sleitnick_knit@1.4.6"].knit.Services.TeleportManagerService.RF.CreatedZone:InvokeServer(unpack(args))
+		end
+	},
+	{
+		pos = Vector3.new(-15.54, 2.67, -63.39),
+		callback = function()
+			local args = {
+				[1] = workspace.Lobby.Drills.Model:GetChildren()[4].QueueSpot,
+				[2] = 1,
+				[3] = "Earth",
+				[4] = true,
+				[5] = false
+			}
+			ReplicatedStorage.Packages._Index["sleitnick_knit@1.4.6"].knit.Services.TeleportManagerService.RF.CreatedZone:InvokeServer(unpack(args))
+		end
+	},
+	{
+		pos = Vector3.new(-48.54, 2.67, -63.39),
+		callback = function()
+			local args = {
+				[1] = workspace.Lobby.Drills.Model:GetChildren()[3].QueueSpot,
+				[2] = 1,
+				[3] = "Earth",
+				[4] = true,
+				[5] = false
+			}
+			ReplicatedStorage.Packages._Index["sleitnick_knit@1.4.6"].knit.Services.TeleportManagerService.RF.CreatedZone:InvokeServer(unpack(args))
+		end
+	}
+}
+
+local function hasPlayerNear(pos)
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if plr ~= LP then
+			local ch = plr.Character
+			if ch then
+				local part = ch:FindFirstChild("HumanoidRootPart")
+				if part then
+					local dx = part.Position.X - pos.X
+					local dz = part.Position.Z - pos.Z
+					if math.sqrt(dx * dx + dz * dz) <= CHECK_RANGE then
+						return true
+					end
+				end
+			end
+		end
+	end
+	return false
+end
+
+local touchCache = {}
+local touchCacheTime = 0
+
+local function entryHasMe(entry)
+	local char = LP.Character
+	if not char then return false end
+	if char:IsDescendantOf(entry.model) then return true end
+	local root = char:FindFirstChild("HumanoidRootPart")
+	if not root then return false end
+	local rp = root.Position
+	for _, q in ipairs(entry.parts) do
+		local qp = q.Position
+		local dx = qp.X - rp.X
+		local dy = qp.Y - rp.Y
+		local dz = qp.Z - rp.Z
+		if dx * dx + dy * dy + dz * dz <= 64 then
+			return true
+		end
+	end
+	return false
+end
+
+local function entryHasOther(entry)
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if plr ~= LP then
+			local ch = plr.Character
+			if ch then
+				if ch:IsDescendantOf(entry.model) then return true end
+				local root = ch:FindFirstChild("HumanoidRootPart")
+				if root then
+					local rp = root.Position
+					for _, q in ipairs(entry.parts) do
+						local qp = q.Position
+						local dx = qp.X - rp.X
+						local dy = qp.Y - rp.Y
+						local dz = qp.Z - rp.Z
+						if dx * dx + dy * dy + dz * dz <= 64 then
+							return true
+						end
+					end
+				end
+			end
+		end
+	end
+	return false
+end
+
+local function buildTouchCache()
+	local list = {}
+	local char = LP.Character
+	for _, obj in ipairs(workspace:GetDescendants()) do
+		if obj:IsA("Model") and obj ~= char then
+			local parts = {}
+			local touch = nil
+			for _, q in ipairs(obj:GetDescendants()) do
+				local cls = q.ClassName
+				if cls == "TouchInterest" or cls == "TouchTransmitter" then
+					local holder = q.Parent
+					if holder and holder:IsA("BasePart") then
+						touch = touch or holder
+					end
+				elseif q:IsA("BasePart") then
+					parts[#parts + 1] = q
+				end
+			end
+			if touch then
+				parts[#parts + 1] = touch
+				list[#list + 1] = { model = obj, touch = touch, parts = parts }
+			end
+		end
+	end
+	touchCache = list
+	touchCacheTime = os.clock()
+end
+
+local function touchCacheList()
+	if #touchCache == 0 or os.clock() - touchCacheTime > 1.5 then
+		buildTouchCache()
+	end
+	return touchCache
+end
+
+local function currentInAnyTouchModel()
+	touchCacheList()
+	for _, e in ipairs(touchCache) do
+		if e.model.Parent and entryHasMe(e) then
+			return true
+		end
+	end
+	return false
+end
+
+local function findTouchModel(origin, nth)
+	touchCacheList()
+	local cands = {}
+	for _, e in ipairs(touchCache) do
+		if e.model.Parent and not entryHasOther(e) then
+			local pos = e.touch.Position
+			local dx = pos.X - origin.X
+			local dz = pos.Z - origin.Z
+			cands[#cands + 1] = { e = e, d = dx * dx + dz * dz }
+		end
+	end
+	if #cands == 0 then
+		return nil, nil
+	end
+	table.sort(cands, function(a, b)
+		return a.d < b.d
+	end)
+	local want = nth or 1
+	if want > #cands then want = #cands end
+	if want < 1 then want = 1 end
+	local pick = cands[want]
+	return pick.e.model, pick.e.touch
+end
+
+local function currentTouchModel()
+	touchCacheList()
+	for _, e in ipairs(touchCache) do
+		if e.model.Parent and entryHasMe(e) then
+			return e.model, e.touch
+		end
+	end
+	return nil, nil
+end
+
+local function findTouchModelExcept(origin, skip)
+	touchCacheList()
+	local cands = {}
+	for _, e in ipairs(touchCache) do
+		if e.model.Parent and e.model ~= skip and not entryHasOther(e) then
+			local pos = e.touch.Position
+			local dx = pos.X - origin.X
+			local dz = pos.Z - origin.Z
+			cands[#cands + 1] = { e = e, d = dx * dx + dz * dz }
+		end
+	end
+	if #cands == 0 then
+		return nil, nil
+	end
+	table.sort(cands, function(a, b)
+		return a.d < b.d
+	end)
+	return cands[1].e.model, cands[1].e.touch
+end
+
+local function getNearestFreePoint(origin)
+	local best = nil
+	local bestDist = nil
+	for _, cand in ipairs(pointList) do
+		if not hasPlayerNear(cand.pos) then
+			local dx = cand.pos.X - origin.X
+			local dz = cand.pos.Z - origin.Z
+			local dist = dx * dx + dz * dz
+			if not bestDist or dist < bestDist then
+				bestDist = dist
+				best = cand
+			end
+		end
+	end
+	return best
+end
+
+local function runRemoteOnce()
+	for i = 1, #pointList do
+		if dead then return end
+		pcall(pointList[i].callback)
+		task.wait(CALL_GAP)
+	end
+end
+
+local zoneCallActive = false
+
+local function startZoneCallLoop()
+	if zoneCallActive then return end
+	zoneCallActive = true
+	task.spawn(function()
+		while not dead and scriptRunning do
+			if lockedPos then
+				for i = 1, #pointList do
+					if dead or not scriptRunning then break end
+					pcall(pointList[i].callback)
+					task.wait(CALL_GAP)
+				end
+			end
+			task.wait(0.38)
+		end
+		zoneCallActive = false
+	end)
+end
+
+local callsActive = false
+
+local function doCalls()
+	while scriptRunning and lockedPos and not dead do
+		for i = 1, #pointList do
+			if not (scriptRunning and lockedPos) then
+				return
+			end
+			pcall(pointList[i].callback)
+			task.wait(CALL_GAP)
+		end
+	end
+end
+
+local lastCheck = 0
+local CHECK_INTERVAL = 0.15
+local currentChest = nil
+local teleporting = false
+local scanConn = nil
+local lastUsedChestId = nil
+local saveOriginCFrame = nil
+local CHEST_WAIT_AFTER_TELEPORT = 0.456
+local CHEST_STAY = 0
+local CHEST_RESULT_MAX = 3.8
+local CHEST_RESULT_GAP = 0.078
+local DIG_STAY = 0.38
+local DIG_WAIT = 0
+local DIG_RANGE = math.huge
+local CHEST_TRY_GAP = 0.01
+local DIG_TRY_GAP = 0.01
+
+local function hasLockIcon(model)
+	local lockGui = model:FindFirstChild("LockGui", true)
+	if not lockGui then return false end
+	return lockGui:FindFirstChild("Icon") ~= nil
+end
+
+local failCooldown = {}
+local gateSaved = {}
+local chestBusy = false
+local skippedChests = {}
+local lastTeleportAt = 0
+local gateCooldownUntil = 0
+local function isPathName(name)
+	local nm = string.lower(name)
+	nm = string.gsub(nm, "[%s_%-%./%(%)]", "")
+	return string.find(nm, "tiercrystal", 1, true) ~= nil
+end
+
+local function isTierObj(obj)
+	if isPathName(obj.Name) then return true end
+	local p = obj.Parent
+	return p ~= nil and isPathName(p.Name)
+end
+
+local function tierLoadedNear(pos, cur)
+	local ok, found = pcall(function()
+		for _, obj in ipairs(workspace:GetDescendants()) do
+			if obj:IsA("BasePart") and isTierObj(obj) and obj ~= cur and obj.Parent ~= cur and not gateSaved[obj] then
+				if obj.Size.Magnitude > 0 then
+					return true
+				end
+			end
+		end
+		return false
+	end)
+	return ok and found == true
+end
+
+local chestNames = { CommonChest = true, VoidChest = true, DiamondChest = true, GoldChest = true }
+
+local function isChestTarget(obj)
+	return chestNames[obj.Name] == true and (obj:IsA("Model") or obj:IsA("BasePart"))
+end
+
+local function chestModelOf(obj)
+	if obj:IsA("Model") then
+		return obj
+	end
+	return obj:FindFirstAncestorOfClass("Model") or obj
+end
+
+local function getChestPrompt(model)
+	local fallback = nil
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("ProximityPrompt") then
+			if d.Enabled then
+				return d
+			end
+			fallback = fallback or d
+		end
+	end
+	return fallback
+end
+
+local treasureDone = {}
+local treasureChestDone = {}
+
+local function isTreasureRoom(obj)
+	return obj.Name:find("TreasureRoomProps", 1, true) ~= nil and (obj:IsA("Model") or obj:IsA("BasePart"))
+end
+
+
+local chestCacheTime = 0
+local chestCacheRoom = nil
+local chestCacheChest = nil
+local chestCacheAny = nil
+
+local function scanChests()
+	local now = os.clock()
+	if now - chestCacheTime < 0.178 then
+		return chestCacheRoom, chestCacheChest, chestCacheAny
+	end
+	chestCacheTime = now
+	local roomHit = nil
+	local roomChest = nil
+	local anyChest = nil
+	local anyDist = nil
+	local refPos = hrp and hrp.Position or Vector3.zero
+	for _, obj in ipairs(workspace:GetDescendants()) do
+		local cd = failCooldown[obj]
+		if isChestTarget(obj) and obj ~= lastUsedChestId and not skippedChests[obj] and not (cd and now < cd) then
+			local m = chestModelOf(obj)
+			if m and not hasLockIcon(m) then
+				local prompt = getChestPrompt(m)
+				if prompt and prompt.Enabled then
+					local opos = obj:IsA("BasePart") and obj.Position or obj:GetPivot().Position
+					local od = (opos - refPos).Magnitude
+					if not anyDist or od < anyDist then
+						anyDist = od
+						anyChest = obj
+					end
+					if not roomChest then
+						local anc = obj.Parent
+						while anc and anc ~= workspace do
+							if isTreasureRoom(anc) and not treasureDone[anc] then
+								roomHit = anc
+								roomChest = obj
+								break
+							end
+							anc = anc.Parent
+						end
+					end
+				end
+			end
+		end
+	end
+	chestCacheRoom = roomHit
+	chestCacheChest = roomChest
+	chestCacheAny = anyChest
+	return roomHit, roomChest, anyChest
+end
+
+local function countChestsNear(pos, radius)
+	local n = 0
+	pcall(function()
+		for _, obj in ipairs(workspace:GetDescendants()) do
+			if isChestTarget(obj) and obj ~= lastUsedChestId and not skippedChests[obj] then
+				local m = chestModelOf(obj)
+				if m and not hasLockIcon(m) then
+					local prompt = getChestPrompt(m)
+					if prompt and prompt.Enabled then
+						local opos = obj:IsA("BasePart") and obj.Position or obj:GetPivot().Position
+						if (opos - pos).Magnitude <= radius then
+							n = n + 1
+						end
+					end
+				end
+			end
+		end
+	end)
+	return n
+end
+
+local function findTreasureChest()
+	for _, room in ipairs(workspace:GetDescendants()) do
+		if isTreasureRoom(room) and not treasureDone[room] then
+			local found = nil
+			for _, d in ipairs(room:GetDescendants()) do
+				if isChestTarget(d) and not treasureChestDone[d] then
+					local m = chestModelOf(d)
+					local prompt = getChestPrompt(m)
+					if prompt then
+						found = d
+						break
+					end
+				end
+			end
+			if found then
+				return room, found
+			end
+		end
+	end
+	return nil, nil
+end
+
+
+local function isChestOpened(chestNode)
+	if not chestNode or chestNode.Parent == nil then return true end
+	local model = chestModelOf(chestNode)
+	local prompt = getChestPrompt(model)
+	if prompt and prompt.Enabled then return false end
+	if hasLockIcon(model) then return false end
+	return true
+end
+
+local function interactChest(chestNode)
+	local char = LP.Character
+	if not char then return end
+	local hrp = char:FindFirstChild("HumanoidRootPart")
+	if not hrp then return end
+	local model = chestModelOf(chestNode)
+	local prompt = getChestPrompt(model)
+	if not prompt then return end
+	local holder = prompt.Parent
+	if holder and holder:IsA("BasePart") then
+		if (hrp.Position - holder.Position).Magnitude > prompt.MaxActivationDistance + 2 then
+			return
+		end
+	end
+	pcall(function()
+		fireproximityprompt(prompt)
+	end)
+end
+
+local function findAnyInteractChest()
+	for _, obj in ipairs(workspace:GetDescendants()) do
+		if isChestTarget(obj) then
+			local parentModel = chestModelOf(obj)
+			if parentModel and not hasLockIcon(parentModel) then
+				local prompt = getChestPrompt(parentModel)
+				if prompt and prompt.Enabled then
+					return obj
+				end
+			end
+		end
+	end
+	return nil
+end
+
+local function findAnyChestGlobal(rareOnly)
+	local now = os.clock()
+	for _, obj in ipairs(workspace:GetDescendants()) do
+		local hit = false
+		if rareOnly then
+			if frag.rare[obj.Name] and (obj:IsA("Model") or obj:IsA("BasePart")) then
+				hit = true
+			end
+		elseif isChestTarget(obj) then
+			hit = true
+		end
+		if hit and obj ~= lastUsedChestId and not skippedChests[obj] then
+			local cd = failCooldown[obj]
+			if not (cd and now < cd) then
+				local m = chestModelOf(obj)
+				if m and not hasLockIcon(m) then
+					local p = getChestPrompt(m)
+					if p and p.Enabled then
+						return obj
+					end
+				end
+			end
+		end
+	end
+	return nil
+end
+
+local function findNearChest(origin, range)
+	local best = nil
+	local bestDist = nil
+	for _, obj in ipairs(workspace:GetDescendants()) do
+		if isChestTarget(obj) then
+			local parentModel = chestModelOf(obj)
+			if parentModel and not hasLockIcon(parentModel) then
+				local prompt = getChestPrompt(parentModel)
+				if prompt and prompt.Enabled then
+					local pos = obj:IsA("BasePart") and obj.Position or obj:GetPivot().Position
+					local d = (pos - origin).Magnitude
+					if d <= range and (not bestDist or d < bestDist) then
+						bestDist = d
+						best = obj
+					end
+				end
+			end
+		end
+	end
+	return best
+end
+
+local function normName(nm)
+	return (string.gsub(string.lower(nm), "[%s_%-%./%(%)]", ""))
+end
+
+local function teleportToChest(chestNode)
+	if teleporting then return end
+	local char = LP.Character
+	if not char then return end
+	local hrp = char:FindFirstChild("HumanoidRootPart")
+	if not hrp then return end
+	if chestNode == lastUsedChestId then return end
+	local cd = failCooldown[chestNode]
+	if cd and os.clock() < cd then return end
+
+	local model = chestModelOf(chestNode)
+	local prompt = getChestPrompt(model)
+	local anchor = prompt and prompt.Parent
+	if not (anchor and anchor:IsA("BasePart")) then
+		anchor = chestNode:IsA("BasePart") and chestNode or nil
+	end
+
+	saveOriginCFrame = hrp.CFrame
+	chestBusy = true
+	moveActive = false
+	teleporting = true
+	currentChest = chestNode
+
+	lastTeleportAt = os.clock()
+	local basePos = anchor and anchor.Position or chestNode:GetPivot().Position
+	local downOff = 6.6666
+	if prompt then
+		local md0 = prompt.MaxActivationDistance or 10
+		if md0 + 2 < downOff then
+			downOff = math.max(0.78, md0 - 0.78)
+		end
+	end
+
+	pcall(function()
+		hrp.CFrame = CFrame.new(basePos + Vector3.new(0, -downOff, 0))
+		hrp.AssemblyLinearVelocity = Vector3.zero
+		hrp.AssemblyAngularVelocity = Vector3.zero
+	end)
+
+	task.wait(CHEST_WAIT_AFTER_TELEPORT)
+	local livePrompt = getChestPrompt(chestModelOf(chestNode))
+	if livePrompt and not livePrompt.Enabled then
+		skippedChests[chestNode] = true
+		lastUsedChestId = chestNode
+		teleporting = false
+		currentChest = nil
+		chestBusy = false
+		if saveOriginCFrame then
+			pcall(function()
+				hrp.CFrame = saveOriginCFrame
+				hrp.AssemblyLinearVelocity = Vector3.zero
+				hrp.AssemblyAngularVelocity = Vector3.zero
+			end)
+		end
+		return
+	end
+	if livePrompt then
+		prompt = livePrompt
+		local p2 = livePrompt.Parent
+		if p2 and p2:IsA("BasePart") then
+			basePos = p2.Position
+		end
+	end
+	local t0 = os.clock()
+	while os.clock() - t0 < CHEST_RESULT_MAX do
+		if isChestOpened(chestNode) then break end
+		if os.clock() < lobbyLockUntil then break end
+		local rv = nil
+		pcall(function()
+			for _, o in ipairs(workspace:GetDescendants()) do
+				if rv == nil and o.Name == "RelicVisual" then
+					local okR, rp = pcall(function()
+						return o:IsA("BasePart") and o.Position or o:GetPivot().Position
+					end)
+					if okR and rp and (rp - basePos).Magnitude < 278 then
+						rv = o
+					end
+				end
+			end
+		end)
+		if rv then
+			frag.relic = frag.relic + 1
+			if os.clock() >= lobbyLockUntil then
+				statusText.Text = "检测到水晶，正在传送"
+			end
+			for kk = 1, 8 do
+				local okR2, rp2 = pcall(function()
+					return rv:IsA("BasePart") and rv.Position or rv:GetPivot().Position
+				end)
+				if okR2 and rp2 then
+					pcall(function()
+						hrp.CFrame = CFrame.new(Vector3.new(rp2.X + 0.78, rp2.Y + 1.78, rp2.Z))
+						hrp.AssemblyLinearVelocity = Vector3.zero
+						hrp.AssemblyAngularVelocity = Vector3.zero
+					end)
+				end
+				task.wait(0.078)
+				if rv.Parent == nil then break end
+			end
+			pcall(function()
+				hrp.CFrame = CFrame.new(basePos + Vector3.new(0, -downOff, 0))
+				hrp.AssemblyLinearVelocity = Vector3.zero
+				hrp.AssemblyAngularVelocity = Vector3.zero
+			end)
+		end
+		local live = getChestPrompt(chestModelOf(chestNode))
+		if not live or not live.Enabled then break end
+		pcall(function()
+			fireproximityprompt(live)
+		end)
+		if isChestOpened(chestNode) then break end
+		task.wait(CHEST_RESULT_GAP)
+	end
+
+	local opened = isChestOpened(chestNode)
+	if not opened then
+		if os.clock() >= lobbyLockUntil then
+			statusText.Text = "宝箱未完成互动，原地重试"
+		end
+		local tries = 0
+		while not opened and tries < 78 do
+			tries = tries + 1
+			if os.clock() < lobbyLockUntil then break end
+			local live = getChestPrompt(chestModelOf(chestNode))
+			if not live then break end
+			pcall(function()
+				fireproximityprompt(live)
+			end)
+			task.wait(0.38)
+			opened = isChestOpened(chestNode)
+		end
+	end
+	if opened then
+		lastUsedChestId = chestNode
+		skippedChests[chestNode] = true
+	else
+		failCooldown[chestNode] = os.clock() + 7
+	end
+
+	if saveOriginCFrame then
+		pcall(function()
+			local sp = saveOriginCFrame.Position
+			hrp.CFrame = CFrame.new(Vector3.new(sp.X, FIX_START_Y, sp.Z))
+			hrp.AssemblyLinearVelocity = Vector3.zero
+			hrp.AssemblyAngularVelocity = Vector3.zero
+		end)
+	end
+
+	teleporting = false
+	currentChest = nil
+	chestBusy = false
+
+	if opened then
+		local nxt = findAnyChestGlobal()
+		if nxt then
+			task.spawn(function()
+				teleportToChest(nxt)
+			end)
+		end
+	end
+end
+
+local digSaved = {}
+
+local function belongsToChest(p)
+	local cur = p.Parent
+	while cur and cur ~= workspace do
+		if cur.Name == "CommonChest" or cur:FindFirstChild("CommonChest") then
+			return true
+		end
+		cur = cur.Parent
+	end
+	return false
+end
+
+local function findDigPrompt(origin, dir)
+	local best = nil
+	local bestD = math.huge
+	for _, obj in ipairs(workspace:GetDescendants()) do
+		if obj:IsA("ProximityPrompt") and obj.Enabled and not digSaved[obj] then
+			if obj.ObjectText == "Dig Spot" and obj.ActionText == "Dig" then
+				local parent = obj.Parent
+				local ok, pos = pcall(function()
+					return parent:IsA("BasePart") and parent.Position or parent:GetPivot().Position
+				end)
+				if ok and pos then
+					local rel = pos - origin
+					local d = Vector3.new(rel.X, 0, rel.Z).Magnitude
+					if d <= DIG_RANGE and rel:Dot(dir) > -1 and d < bestD then
+						bestD = d
+						best = obj
+					end
+				end
+			end
+		end
+	end
+	return best
+end
+
+local function teleportToDig(prompt)
+	local char = LP.Character
+	if not char then return end
+	local hrp = char:FindFirstChild("HumanoidRootPart")
+	if not hrp then return end
+	local anchor = prompt.Parent
+	if not anchor then return end
+	local okPos, basePos = pcall(function()
+		return anchor:IsA("BasePart") and anchor.Position or anchor:GetPivot().Position
+	end)
+	if not okPos or not basePos then return end
+
+	saveOriginCFrame = hrp.CFrame
+	chestBusy = true
+	moveActive = false
+	teleporting = true
+	statusText.Text = "已找到埋藏点并挖掘"
+
+	local fixedPos = Vector3.new(basePos.X, FIX_START_Y, basePos.Z)
+	pcall(function()
+		hrp.CFrame = CFrame.new(fixedPos)
+		hrp.AssemblyLinearVelocity = Vector3.zero
+		hrp.AssemblyAngularVelocity = Vector3.zero
+	end)
+
+	if DIG_WAIT > 0 then
+		task.wait(DIG_WAIT)
+	end
+	local t0 = os.clock()
+	while os.clock() - t0 < DIG_STAY do
+		if os.clock() < lobbyLockUntil then break end
+		if not prompt.Parent or not prompt.Enabled then
+			break
+		end
+		pcall(function()
+			fireproximityprompt(prompt)
+		end)
+		task.wait(DIG_TRY_GAP)
+	end
+
+	digSaved[prompt] = true
+	if saveOriginCFrame then
+		pcall(function()
+			local sp = saveOriginCFrame.Position
+			hrp.CFrame = CFrame.new(Vector3.new(sp.X, FIX_START_Y, sp.Z))
+			hrp.AssemblyLinearVelocity = Vector3.zero
+			hrp.AssemblyAngularVelocity = Vector3.zero
+		end)
+	end
+	teleporting = false
+	chestBusy = false
+	statusText.Text = "正在寻找地下城和宝箱"
+end
+
+local function new(cls, props)
+	local o = Instance.new(cls)
+	for k, v in next, props do o[k] = v end
+	return o
+end
+
+local function round(o, r)
+	local uc = Instance.new("UICorner")
+	uc.CornerRadius = r and UDim.new(0, r) or UDim.new(1, 0)
+	uc.Parent = o
+	return o
+end
+
+local function stroke(o, thick, trans)
+	local s = Instance.new("UIStroke")
+	s.Thickness = thick
+	s.Transparency = trans
+	s.Color = Color3.new(1, 1, 1)
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	s.Parent = o
+	return o
+end
+
+local endTextLock = false
+local lastStatusText = ""
+
+local toggleHandler = nil
+local ui = (function()
+local UI_URL = "https://raw.githubusercontent.com/jiuyijiuyijiuyi91/UIKu/refs/heads/main/ui.lua"
+local BG_URL = "https://raw.githubusercontent.com/jiuyijiuyijiuyi91/XJW666/refs/heads/main/%E7%BE%A4%E5%8F%8B%E5%88%86%E4%BA%AB.png"
+local WindUI = nil
+pcall(function()
+local s = nil
+if type(readfile) == "function" then
+local okCache, cached = pcall(readfile, "Aero_ui.lua")
+if okCache and type(cached) == "string" and #cached > 1000 then
+s = cached
+end
+end
+if not s then
+local okGet, remote = pcall(function()
+return game:HttpGet(UI_URL)
+end)
+if okGet and type(remote) == "string" and #remote > 1000 then
+s = remote
+end
+end
+if not s then
+return
+end
+local chunk = loadstring(s)
+if not chunk then
+return
+end
+local okRun, lib = pcall(chunk)
+if okRun and type(lib) == "table" and type(lib.CreateWindow) == "function" then
+WindUI = lib
+end
+end)
+if type(WindUI) ~= "table" or type(WindUI.CreateWindow) ~= "function" then
+return nil
+end
+local THEME_NAME = "Dark"
+do
+local theme = {
+Name = "Aurora",
+Accent = Color3.fromHex("#81A1C1"),
+Background = Color3.fromHex("#1C222B"),
+Dialog = Color3.fromHex("#2B303B"),
+Outline = Color3.fromHex("#3E4755"),
+Text = Color3.fromHex("#E0F7FA"),
+Placeholder = Color3.fromHex("#7A8699"),
+Button = Color3.fromHex("#2B303B"),
+Icon = Color3.fromHex("#88C0D0"),
+Toggle = Color3.fromHex("#81A1C1"),
+ToggleBar = Color3.fromHex("#3E4755"),
+Checkbox = Color3.fromHex("#81A1C1"),
+CheckboxIcon = Color3.fromHex("#1C222B"),
+Slider = Color3.fromHex("#81A1C1"),
+SliderThumb = Color3.fromHex("#88C0D0"),
+}
+local okAdd = pcall(function()
+WindUI:AddTheme(theme)
+end)
+if not okAdd then
+pcall(function()
+WindUI.AddTheme(theme)
+end)
+end
+if type(WindUI.Themes) == "table" and WindUI.Themes["Aurora"] then
+THEME_NAME = "Aurora"
+end
+end
+local function resolveBackground()
+local okAsset, asset = pcall(function()
+local conv = getcustomasset or getsynasset
+if type(conv) ~= "function" or type(writefile) ~= "function" then
+return nil
+end
+local path = "DrillBg.png"
+local need = true
+if type(isfile) == "function" and type(readfile) == "function" then
+local okIs, exists = pcall(isfile, path)
+if okIs and exists then
+local okSize, size = pcall(function()
+return #readfile(path)
+end)
+if okSize and type(size) == "number" and size > 1000 then
+need = false
+end
+end
+end
+if need then
+local data = game:HttpGet(BG_URL)
+if type(data) ~= "string" or #data < 1000 then
+return nil
+end
+writefile(path, data)
+end
+return conv(path)
+end)
+if okAsset and type(asset) == "string" and asset ~= "" then
+return asset
+end
+return nil
+end
+local BACKGROUND = resolveBackground()
+local C = {
+bg = Color3.fromRGB(24, 24, 29),
+text = Color3.fromRGB(245, 247, 252),
+sub = Color3.fromRGB(176, 184, 200),
+good = Color3.fromRGB(52, 211, 153),
+bad = Color3.fromRGB(240, 86, 92),
+white = Color3.new(1, 1, 1),
+}
+local windowConfig = {
+Title = "钻探刷核心",
+Icon = "pickaxe",
+IconThemed = true,
+Author = "XJW",
+Folder = "AeroDrill",
+SideBarWidth = 180,
+Size = UDim2.fromOffset(520, 380),
+Transparent = true,
+Theme = THEME_NAME,
+Resizable = true,
+BackgroundImageTransparency = 0.35,
+OpenButton = {
+Title = "钻探刷核心",
+CornerRadius = UDim.new(1, 0),
+StrokeThickness = 3,
+Enabled = true,
+Draggable = true,
+OnlyMobile = false,
+Scale = 0.9,
+Color = ColorSequence.new({
+ColorSequenceKeypoint.new(0, Color3.fromHex("5E81AC")),
+ColorSequenceKeypoint.new(1, Color3.fromHex("88C0D0")),
+}),
+},
+}
+if BACKGROUND then
+windowConfig.Background = BACKGROUND
+end
+local Window = WindUI:CreateWindow(windowConfig)
+pcall(function()
+local mainFrame = Window.UIElements and Window.UIElements.Main
+if not mainFrame then
+return
+end
+local oldStroke = mainFrame:FindFirstChild("RainbowStroke")
+if oldStroke then
+oldStroke:Destroy()
+end
+if not mainFrame:FindFirstChildOfClass("UICorner") then
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 16)
+corner.Parent = mainFrame
+end
+local stroke = Instance.new("UIStroke")
+stroke.Name = "RainbowStroke"
+stroke.Thickness = 1.5
+stroke.Transparency = 0.15
+stroke.Color = Color3.new(1, 1, 1)
+stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+stroke.LineJoinMode = Enum.LineJoinMode.Round
+stroke.Parent = mainFrame
+local gradient = Instance.new("UIGradient")
+gradient.Name = "GlowEffect"
+gradient.Color = ColorSequence.new({
+ColorSequenceKeypoint.new(0, Color3.fromHex("2E3440")),
+ColorSequenceKeypoint.new(0.3, Color3.fromHex("434C5E")),
+ColorSequenceKeypoint.new(0.6, Color3.fromHex("81A1C1")),
+ColorSequenceKeypoint.new(1, Color3.fromHex("88C0D0")),
+})
+gradient.Rotation = 0
+gradient.Parent = stroke
+local outer = Instance.new("UIStroke")
+outer.Name = "OuterGlow"
+outer.Thickness = 8
+outer.Transparency = 0.85
+outer.Color = Color3.fromHex("88C0D0")
+outer.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+outer.Parent = mainFrame
+RunService.Heartbeat:Connect(function()
+if stroke.Parent == nil then
+return
+end
+gradient.Rotation = (tick() * 50) % 360
+end)
+end)
+local Tab = Window:Tab({ Title = "主要", Icon = "house" })
+local Sec = Tab:Section({ Title = "自动刷核心" })
+local syncing = false
+local toggle = Tab:Toggle({
+Title = "自动刷核心",
+Desc = "控制自动跑图与开箱",
+Value = cfg.core and true or false,
+Callback = function(v)
+if syncing then
+return
+end
+if toggleHandler then
+toggleHandler(v == true)
+end
+end,
+})
+local function applyToggle(v)
+if not toggle then
+return
+end
+syncing = true
+pcall(function()
+toggle:SetValue(v)
+end)
+syncing = false
+end
+local statusPara = Tab:Paragraph({ Title = "运行状态", Desc = "已关闭" })
+
+task.delay(0.6, function()
+	pcall(function()
+		Window:Close()
+	end)
+end)
+local statusState = "已关闭"
+statusText = setmetatable({}, {
+__index = function(t, k)
+if k == "Text" then
+return statusState
+end
+end,
+__newindex = function(t, k, v)
+if k == "Text" then
+statusState = v
+pcall(function()
+statusPara:SetDesc(tostring(v))
+end)
+end
+end,
+})
+local progressState = "已前往0.0%路程"
+progressText = setmetatable({}, {
+__index = function(t, k)
+if k == "Text" then
+return progressState
+end
+if k == "Visible" then
+return false
+end
+end,
+__newindex = function(t, k, v)
+if k == "Text" then
+progressState = v
+elseif k == "Visible" then
+progressVisible = v == true
+end
+end,
+})
+local mainEvent = Instance.new("BindableEvent")
+local mainState = {
+Text = cfg.core and "刷核心:开" or "刷核心:关",
+BackgroundColor3 = cfg.core and C.bad or C.good,
+}
+local mainBtn = setmetatable({ Activated = mainEvent.Event }, {
+__index = mainState,
+__newindex = function(t, k, v)
+mainState[k] = v
+if k == "Text" then
+applyToggle(tostring(v):find("开") ~= nil)
+end
+end,
+})
+local closeEvent = Instance.new("BindableEvent")
+local closeBtn = { Activated = closeEvent.Event }
+local guiEvent = Instance.new("BindableEvent")
+local gui = setmetatable({ Destroying = guiEvent.Event }, {
+__index = {
+Destroy = function(self)
+pcall(function()
+Window:Destroy()
+end)
+guiEvent:Fire()
+end,
+},
+})
+local function setStatus(t)
+if endTextLock then
+return
+end
+if os.clock() < lobbyLockUntil then
+return
+end
+if statusState ~= t then
+statusText.Text = t
+end
+lastStatusText = t
+end
+return {
+gui = gui,
+mainBtn = mainBtn,
+closeBtn = closeBtn,
+C = C,
+setStatus = setStatus,
+lockEnd = function()
+endTextLock = true
+end,
+}
+end)()
+local gui = ui and ui.gui
+local mainBtn = ui and ui.mainBtn
+local closeBtn = ui and ui.closeBtn
+local setStatus = ui and ui.setStatus
+local lockEndText = ui and ui.lockEnd
+local C = ui and ui.C
+if not gui then
+	return
+end
+
+local hrp = nil
+local hum = nil
+
+local function bindCharacter(char)
+	hrp = nil
+	hum = nil
+	task.spawn(function()
+		hrp = char:WaitForChild("HumanoidRootPart", 5)
+		hum = char:WaitForChild("Humanoid")
+		hum.Died:Connect(function()
+			hrp = nil
+			hum = nil
+			currentPoint = nil
+			lockedPos = nil
+			moveActive = false
+			lastUsedChestId = nil
+			saveOriginCFrame = nil
+		end)
+	end)
+end
+
+LP.CharacterAdded:Connect(function(ch)
+	if not teleporting then
+		workspace.Gravity = defaultGravity
+	end
+	bindCharacter(ch)
+end)
+if LP.Character then bindCharacter(LP.Character) end
+
+local function setNoclip(state)
+	local char = LP.Character
+	if not char then return end
+	for _, v in ipairs(char:GetDescendants()) do
+		if v:IsA("BasePart") then
+			v.CanCollide = not state
+		end
+	end
+end
+
+local function killCharacter()
+	moveActive = false
+	chestBusy = false
+	teleporting = true
+	lastTeleportAt = os.clock()
+	pcall(function()
+		endTextLock = true
+		statusText.Text = string.format("正在返回大厅，本次已收获%d个水晶", frag.relic)
+	end)
+	task.spawn(function()
+		while not dead do
+			moveActive = false
+			teleporting = true
+			lastTeleportAt = os.clock()
+			pcall(function()
+				statusText.Text = string.format("正在返回大厅，本次已收获%d个水晶", frag.relic)
+			end)
+			task.wait(0.1)
+		end
+	end)
+	if scanConn then
+		scanConn:Disconnect()
+		scanConn = nil
+	end
+	if noclipConn then
+		noclipConn:Disconnect()
+		noclipConn = nil
+		setNoclip(false)
+	end
+	workspace.Gravity = defaultGravity
+	pcall(function()
+		statusText.Text = "返回大厅"
+	end)
+	pcall(function()
+		local args = {
+			[1] = {}
+		}
+		game:GetService("ReplicatedStorage").Packages._Index["sleitnick_knit@1.4.6"].knit.Services.PlayerService.RF.SaveGear:InvokeServer(unpack(args))
+	end)
+
+end
+
+local function isPlayerChunk(o)
+	for _, plr in ipairs(Players:GetPlayers()) do
+		local ch = plr.Character
+		if ch then
+			if o == ch then return true end
+			if o:IsDescendantOf(ch) then return true end
+		end
+	end
+	return false
+end
+
+local fixHeightLocked = false
+
+local function findTrackPart()
+	local best = nil
+	for _, q in ipairs(workspace:GetDescendants()) do
+		if q:IsA("BasePart") and q.Name:find("Track", 1, true) then
+			local len = q.Size.X > q.Size.Z and q.Size.X or q.Size.Z
+			if len >= 100 then
+				if not best or len > (best.Size.X > best.Size.Z and best.Size.X or best.Size.Z) then
+					best = q
+				end
+			end
+		end
+	end
+	return best
+end
+
+local function startMoveTask()
+	if not hrp or not hum then return end
+	if not fixHeightLocked then
+		local tr = findTrackPart()
+		if tr then
+			FIX_START_Y = tr.Position.Y - (tr.Size.Y * 0.5 + 3) * 1.78 + 1
+			fixHeightLocked = true
+		end
+	end
+	startPos = hrp.Position
+	moveActive = true
+	statusText.Text = "正在寻找地下城和宝箱"
+	hrp.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+	hrp.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+	local originalGravity = defaultGravity
+	workspace.Gravity = 0
+
+	local lastNoclip = 0
+	noclipConn = RunService.Heartbeat:Connect(function()
+		local now = os.clock()
+		if now - lastNoclip < 0.15 then return end
+		lastNoclip = now
+		setNoclip(true)
+		if hrp and scriptRunning and not teleporting and not chestBusy and srvMode() == 2 then
+			local p = hrp.Position
+			if math.abs(p.Y - FIX_START_Y) > 0.1 then
+				pcall(function()
+					hrp.CFrame = CFrame.new(Vector3.new(p.X, FIX_START_Y, p.Z))
+					hrp.AssemblyLinearVelocity = Vector3.zero
+					hrp.AssemblyAngularVelocity = Vector3.zero
+				end)
+			end
+		end
+	end)
+
+	local dir = Vector3.new(1, 0, 0)
+	local base = Vector3.new(hrp.Position.X, FIX_START_Y, LOCK_Z)
+	hrp.CFrame = CFrame.lookAt(base, base + dir)
+
+	local stepFast = MOVE_CHUNK
+	local bestCF = hrp.CFrame
+	local lastX = hrp.Position.X
+	local lastMove = os.clock()
+	local nextAheadCheck = 0
+	while moveActive and not chestBusy and hrp and scriptRunning do
+		if teleporting then
+			task.wait(0.05)
+			continue
+		end
+		local rvPre = nil
+		pcall(function()
+			local refXZ = Vector3.new(hrp.Position.X, FIX_START_Y, LOCK_Z)
+			for _, o in ipairs(workspace:GetDescendants()) do
+				if rvPre == nil and o.Name == "RelicVisual" and not frag.relicSeen[o] then
+					local okR, rp0 = pcall(function()
+						return o:IsA("BasePart") and o.Position or o:GetPivot().Position
+					end)
+					if okR and rp0 and (rp0 - refXZ).Magnitude < 278 then
+						rvPre = o
+					end
+				end
+			end
+		end)
+		if rvPre then
+			frag.relicSeen[rvPre] = true
+			frag.relic = frag.relic + 1
+			moveActive = false
+			chestBusy = true
+			teleporting = true
+			statusText.Text = "检测到水晶，优先传送"
+			for kk = 1, 8 do
+				local okR2, rp2 = pcall(function()
+					return rvPre:IsA("BasePart") and rvPre.Position or rvPre:GetPivot().Position
+				end)
+				if okR2 and rp2 then
+					pcall(function()
+						hrp.CFrame = CFrame.new(Vector3.new(rp2.X + 0.78, rp2.Y + 1.78, rp2.Z))
+						hrp.AssemblyLinearVelocity = Vector3.zero
+						hrp.AssemblyAngularVelocity = Vector3.zero
+					end)
+				end
+				task.wait(0.078)
+				if rvPre.Parent == nil then break end
+			end
+			teleporting = false
+			chestBusy = false
+			moveActive = true
+			pcall(function()
+				hrp.CFrame = CFrame.new(Vector3.new(hrp.Position.X, FIX_START_Y, LOCK_Z))
+				hrp.AssemblyLinearVelocity = Vector3.zero
+				hrp.AssemblyAngularVelocity = Vector3.zero
+			end)
+			continue
+		end
+
+		local baseXZ = Vector3.new(hrp.Position.X, FIX_START_Y, LOCK_Z)
+
+		setStatus("正在寻找地下城和宝箱")
+		local okScan, room, tc, gc = pcall(scanChests)
+		if not okScan then
+			room, tc, gc = nil, nil, nil
+		end
+		if tc and room then
+			moveActive = false
+			pcall(function()
+				hrp.AssemblyLinearVelocity = Vector3.zero
+				hrp.AssemblyAngularVelocity = Vector3.zero
+			end)
+			treasureDone[room] = true
+			treasureChestDone[tc] = true
+			teleportToChest(tc)
+			break
+		elseif gc then
+			moveActive = false
+			pcall(function()
+				hrp.AssemblyLinearVelocity = Vector3.zero
+				hrp.AssemblyAngularVelocity = Vector3.zero
+			end)
+			teleportToChest(gc)
+			break
+		end
+
+		local dig = findDigPrompt(baseXZ, dir)
+		if dig then
+			teleportToDig(dig)
+			break
+		end
+
+		local stepLen = stepFast
+		local flatNext = Vector3.new(baseXZ.X + stepLen, FIX_START_Y, LOCK_Z)
+		hrp.CFrame = CFrame.lookAt(flatNext, flatNext + dir)
+
+		if flatNext.X > lastX + 5 then
+			lastX = flatNext.X
+			lastMove = os.clock()
+			bestCF = CFrame.lookAt(flatNext, flatNext + dir)
+			farCF = bestCF
+		end
+
+		if hrp.Position.X >= TARGET_X then
+			workspace.Gravity = 0
+			moveActive = false
+			pcall(function()
+				hrp.CFrame = CFrame.new(Vector3.new(TARGET_X + 7.891, FIX_START_Y, LOCK_Z))
+				hrp.AssemblyLinearVelocity = Vector3.zero
+				hrp.AssemblyAngularVelocity = Vector3.zero
+			end)
+			local endCh = LP.Character
+			local endRoot = endCh and endCh:FindFirstChild("HumanoidRootPart")
+			if not endRoot then
+				break
+			end
+			lockEndText()
+			statusText.Text = "到达终点，正在自杀返回至大厅"
+			killCharacter()
+			break
+		end
+
+		local hit = nil
+		local gatePos = nil
+		local best = math.huge
+		for _, obj in ipairs(workspace:GetDescendants()) do
+			if not gateSaved[obj] and (obj:IsA("BasePart") or obj:IsA("Model")) then
+				if isPathName(obj.Name) or (obj.Parent and isPathName(obj.Parent.Name)) then
+					local okPos, pos = pcall(function()
+						return obj:IsA("BasePart") and obj.Position or obj:GetPivot().Position
+					end)
+					if okPos and pos then
+						local rel = pos - hrp.Position
+						local d = rel.Magnitude
+						d = rel.Magnitude
+						if d < best then
+							best = d
+							hit = obj
+							gatePos = pos
+						end
+					end
+				end
+			end
+		end
+
+		if hit and os.clock() >= gateCooldownUntil then
+			local pct = 0
+			if hrp then
+				pct = hrp.Position.X / TARGET_X * 100
+			end
+			if pct < 8 then
+				gateSaved[hit] = true
+				statusText.Text = "小于8%路程地下城无未锁定宝箱，选择无视"
+			else
+				gateCooldownUntil = os.clock() + 1.5
+				local rightDir = dir:Cross(Vector3.new(0, 1, 0))
+				local side = (gatePos - hrp.Position):Dot(rightDir)
+				local sideDir = side > 0 and rightDir or -rightDir
+				chestBusy = true
+				statusText.Text = "已找到地下城，正在寻找宝箱"
+				local gotChest = nil
+				local seq = {}
+				for i, dist in ipairs(GATE_STEPS) do
+					table.insert(seq, { dist, 0 })
+					if i == 2 then
+						table.insert(seq, { dist, 278 })
+						table.insert(seq, { dist, -278 })
+					end
+				end
+				for _, item in ipairs(seq) do
+					local dist, ahead = item[1], item[2]
+					local p = gatePos + sideDir * dist + dir * ahead
+					local np = Vector3.new(p.X, FIX_START_Y, p.Z)
+					pcall(function()
+						hrp.CFrame = CFrame.lookAt(np, np + dir)
+						hrp.AssemblyLinearVelocity = Vector3.zero
+						hrp.AssemblyAngularVelocity = Vector3.zero
+					end)
+					task.wait(GATE_STEP_GAP)
+					local _, _, nearChest = scanChests()
+					gotChest = nearChest
+					if gotChest then
+						if countChestsNear(gatePos, 900) >= 2 then
+							break
+						end
+					elseif tierLoadedNear(np, hit) then
+						break
+					end
+				end
+				if gotChest then
+					local keepMove = moveActive
+					teleportToChest(gotChest)
+					if keepMove and scriptRunning then
+						moveActive = true
+						chestBusy = false
+						teleporting = false
+						if hrp then
+							pcall(function()
+								local cp = hrp.Position
+								hrp.CFrame = CFrame.new(Vector3.new(cp.X, FIX_START_Y, LOCK_Z))
+								hrp.AssemblyLinearVelocity = Vector3.zero
+								hrp.AssemblyAngularVelocity = Vector3.zero
+							end)
+						end
+					end
+				end
+				gateSaved[hit] = true
+				chestBusy = false
+				setStatus("正在寻找地下城和宝箱")
+				if not moveActive then
+					break
+				end
+			end
+		end
+
+		task.wait(MOVE_CHUNK_WAIT)
+	end
+
+	workspace.Gravity = originalGravity
+	if noclipConn then
+		noclipConn:Disconnect()
+		noclipConn = nil
+		setNoclip(false)
+	end
+	moveActive = false
+	chestBusy = false
+	saveOriginCFrame = nil
+	teleporting = false
+end
+
+local loopBeat = 0
+
+local VIM = nil
+pcall(function()
+	VIM = game:GetService("VirtualInputManager")
+end)
+
+local uiClickAt = 0
+local clickedUi = {}
+
+local function uiReallyVisible(g)
+	if g:IsA("GuiObject") then
+		if not g.Visible then return false end
+		if g.AbsoluteSize.X < 4 or g.AbsoluteSize.Y < 4 then return false end
+		if g.AbsolutePosition.X < -40 or g.AbsolutePosition.Y < -40 then return false end
+		if g.TextTransparency and g.TextTransparency >= 1 then return false end
+	end
+	local o = g.Parent
+	while o and o ~= game do
+		if o:IsA("GuiObject") then
+			if not o.Visible then return false end
+			if o.AbsoluteSize.X < 4 or o.AbsoluteSize.Y < 4 then return false end
+		elseif o:IsA("ScreenGui") then
+			if not o.Enabled then return false end
+		end
+		o = o.Parent
+	end
+	return true
+end
+
+local function uiHasText(g)
+	return (g:IsA("TextLabel") or g:IsA("TextButton")) and g.Text ~= "" and uiReallyVisible(g)
+end
+
+local function uiClick(x, y)
+	if not VIM then return false end
+	local px = math.floor(x)
+	local py = math.floor(y) + 46
+	local ok = pcall(function()
+		VIM:SendMouseButtonEvent(px, py, 0, true, game, 1)
+	end)
+	if not ok then return false end
+	task.wait(0.04)
+	pcall(function()
+		VIM:SendMouseButtonEvent(px, py, 0, false, game, 1)
+	end)
+	return true
+end
+
+local FIX_W, FIX_H = 800, 360
+
+local function tapFix(px, py)
+	local vp = camera.ViewportSize
+	return uiClick(px / FIX_W * vp.X, py / FIX_H * vp.Y)
+end
+
+local function tapRawAbs(px, py)
+	if not VIM then return false end
+	local x = math.floor(px)
+	local y = math.floor(py)
+	local ok = pcall(function()
+		VIM:SendMouseButtonEvent(x, y, 0, true, game, 1)
+	end)
+	if not ok then return false end
+	task.wait(0.04)
+	pcall(function()
+		VIM:SendMouseButtonEvent(x, y, 0, false, game, 1)
+	end)
+	return true
+end
+
+local function uiRoots()
+	local roots = {}
+	local pg = LP:FindFirstChild("PlayerGui")
+	if pg then table.insert(roots, pg) end
+	if hui then table.insert(roots, hui) end
+	if CoreGui then table.insert(roots, CoreGui) end
+	return roots
+end
+
+local uiIdxTime = 0
+local uiIdxList = nil
+
+local function uiIndex()
+	if uiIdxList and os.clock() - uiIdxTime < 0.36 then
+		return uiIdxList
+	end
+	uiIdxTime = os.clock()
+	local list = {}
+	for _, root in ipairs(uiRoots()) do
+		pcall(function()
+			for _, g in ipairs(root:GetDescendants()) do
+				if g:IsA("TextLabel") or g:IsA("TextButton") then
+					local t = g.Text
+					if t and t ~= "" and uiReallyVisible(g) then
+						list[#list + 1] = { obj = g, text = t }
+					end
+				end
+			end
+		end)
+	end
+	uiIdxList = list
+	return list
+end
+
+local function findUiByText(keys)
+	for _, e in ipairs(uiIndex()) do
+		for _, k in ipairs(keys) do
+			if string.find(e.text, k, 1, true) then
+				return e.obj
+			end
+		end
+	end
+	return nil
+end
+
+local function findUiByTextEq(keys)
+	for _, e in ipairs(uiIndex()) do
+		local t = string.match(e.text, "^%s*(.-)%s*$") or e.text
+		for _, k in ipairs(keys) do
+			if t == k then
+				return e.obj
+			end
+		end
+	end
+	return nil
+end
+
+local function clickLobbyRed()
+	local btn = findUiByText({ "失去装备", "Lose Gear" })
+	if btn then
+		local p = btn.AbsolutePosition + btn.AbsoluteSize * 0.5
+		return uiClick(p.X, p.Y)
+	end
+	local lobby = findUiByTextEq({ "返回大厅", "Return to Lobby" })
+	if lobby then
+		local p = lobby.AbsolutePosition + lobby.AbsoluteSize * 0.5
+		return uiClick(p.X, p.Y)
+	end
+	return tapFix(509, 164)
+end
+
+local function guardLobbyUi()
+	if os.clock() < lobbyLockUntil then return end
+	if os.clock() - uiClickAt < 0.6 then return end
+	local dlg = findUiByText({ "返回大厅？", "Return to Lobby?", "是否返回大厅", "失去装备", "Lose Gear" })
+	if not dlg then
+		dlg = findUiByTextEq({ "返回大厅", "Return to Lobby" })
+	end
+	if dlg and not (clickedUi[dlg] and os.clock() < clickedUi[dlg]) then
+		lobbyLockUntil = os.clock() + 1.78
+		statusText.Text = "正在返回大厅"
+		clickedUi[dlg] = os.clock() + 2
+		uiClickAt = os.clock()
+		tapRawAbs(603, 72)
+		clickLobbyRed()
+		return true
+	end
+	return false
+end
+
+lobbyGuardRef = guardLobbyUi
+
+task.spawn(function()
+	while not dead do
+		task.wait(0.1)
+		if scriptRunning then
+			pcall(function()
+				guardLobbyUi()
+			end)
+		end
+	end
+end)
+
+local function findUiByTextAll(keys)
+	for _, e in ipairs(uiIndex()) do
+		for _, k in ipairs(keys) do
+			if string.find(e.text, k, 1, true) then
+				return e.obj
+			end
+		end
+	end
+	return nil
+end
+
+local function clickEndSession()
+	local btn = findUiByTextAll({ "结束会话", "End Session" })
+	if btn then
+		local p = btn.AbsolutePosition + btn.AbsoluteSize * 0.5
+		return uiClick(p.X, p.Y)
+	end
+	return tapFix(282, 220)
+end
+
+local function guardDisconnectUi()
+	if os.clock() - uiClickAt < 0.6 then return false end
+	local dlg = findUiByTextAll({ "你断开连接了", "You Disconnected", "等等！你确定吗", "Wait! Are you sure", "传送到上一局游戏", "teleport to your last game" })
+	if dlg and not (clickedUi[dlg] and os.clock() < clickedUi[dlg]) then
+		clickedUi[dlg] = os.clock() + 2
+		uiClickAt = os.clock()
+		clickEndSession()
+		statusText.Text = "正在取消重新连接"
+		return true
+	end
+	return false
+end
+
+local function hasDisconnectedText()
+	for _, root in ipairs(uiRoots()) do
+		local ok, found = pcall(function()
+			for _, g in ipairs(root:GetDescendants()) do
+				if g:IsA("TextLabel") or g:IsA("TextButton") then
+					local t = g.Text
+					if t and t ~= "" then
+						if string.find(t, "你断开连接了", 1, true) or string.find(t, "You Disconnected", 1, true) then
+							return true
+						end
+					end
+				end
+			end
+			return false
+		end)
+		if ok and found then
+			return true
+		end
+	end
+	return false
+end
+
+local disconnectRecheckStarted = false
+
+local function startDisconnectRecheck()
+	if disconnectRecheckStarted then return end
+	disconnectRecheckStarted = true
+	task.spawn(function()
+		while not dead do
+			task.wait(0.3)
+			if srvMode() ~= 1 then
+				continue
+			end
+			if not hasDisconnectedText() then
+				continue
+			end
+			local t0 = os.clock()
+			while os.clock() - t0 < 8 do
+				task.wait(0.1)
+				if not hasDisconnectedText() then break end
+			end
+			if hasDisconnectedText() then continue end
+			if scriptRunning and not dead then
+				statusText.Text = "方案一：断线文本已消失，重新调用远程"
+				runRemoteOnce()
+			end
+		end
+	end)
+end
+
+local skipClickAt = 0
+
+local function clickSkipCutscene()
+	local btn = findUiByText({ "Skip Cutscene", "跳过过场动画", "跳过动画", "跳过过场", "跳过剧情" })
+	if btn then
+		local p = btn.AbsolutePosition + btn.AbsoluteSize * 0.5
+		return uiClick(p.X, p.Y)
+	end
+	return tapFix(669, 332)
+end
+
+local function guardSkipCutscene()
+	if os.clock() - skipClickAt < 0.6 then return false end
+	local btn = findUiByText({ "Skip Cutscene", "跳过过场动画", "跳过动画", "跳过过场", "跳过剧情" })
+	if btn and not (clickedUi[btn] and os.clock() < clickedUi[btn]) then
+		clickedUi[btn] = os.clock() + 2
+		skipClickAt = os.clock()
+		clickSkipCutscene()
+		return true
+	end
+	return false
+end
+
+local teleportFailAt = 0
+local rejoinGuardStarted = false
+
+local function hasTeleportFailText()
+	return findUiByTextAll({ "Teleport failed", "You stayed in this server" }) ~= nil
+end
+
+local function teleportOnce(targetId, label)
+	local ts = game:GetService("TeleportService")
+	local ok, err = pcall(function()
+		ts:Teleport(targetId, LP)
+	end)
+	if ok then
+		statusText.Text = label
+		return true
+	end
+	local e = tostring(err)
+	if string.find(e, "restricted place", 1, true) or string.find(e, "Verify Teleport", 1, true) then
+		statusText.Text = "被Roblox拦截：请关闭Verify Teleports"
+		return false
+	end
+	statusText.Text = "切换失败：" .. e
+	return false
+end
+
+local function switchServerNow()
+	if os.clock() - teleportFailAt < 1.5 then return end
+	teleportFailAt = os.clock()
+	task.spawn(function()
+		local job0 = game.JobId
+		local place0 = game.PlaceId
+		local ts = game:GetService("TeleportService")
+		statusText.Text = "正在重连当前服务器"
+		task.spawn(function()
+			while not dead do
+				if game.JobId ~= job0 or game.PlaceId ~= place0 then break end
+				pcall(function()
+					ts:TeleportToPlaceInstance(game.PlaceId, game.JobId, LP)
+				end)
+				task.wait(0)
+			end
+		end)
+		task.wait(0.178)
+		if dead or game.JobId ~= job0 or game.PlaceId ~= place0 then return end
+		teleportOnce(TARGET_PLACE_ID, "正在尝试切换至钻探至地球")
+		task.wait(3.8)
+		if dead or game.JobId ~= job0 or game.PlaceId ~= place0 then return end
+		while not dead do
+			statusText.Text = "正在重连当前服务器"
+			pcall(function()
+				ts:TeleportToPlaceInstance(game.PlaceId, game.JobId, LP)
+			end)
+			task.wait(2)
+			if game.JobId ~= job0 or game.PlaceId ~= place0 then return end
+		end
+	end)
+end
+
+local function startRejoinGuard()
+	if rejoinGuardStarted then return end
+	rejoinGuardStarted = true
+	task.spawn(function()
+		local hadRoot = false
+		local rootLostAt = 0
+		while not dead do
+			task.wait(0.38)
+			local ch = LP.Character
+			local root = ch and ch:FindFirstChild("HumanoidRootPart")
+			if root then
+				hadRoot = true
+				rootLostAt = 0
+			elseif hadRoot then
+				if rootLostAt == 0 then
+					rootLostAt = os.clock()
+				end
+				if os.clock() - rootLostAt >= 6 then
+					rootLostAt = os.clock()
+					statusText.Text = "角色丢失，先切指定服"
+					switchServerNow()
+				end
+			end
+			if hasTeleportFailText() then
+				statusText.Text = "检测到传送失败文本，先切指定服"
+				switchServerNow()
+			end
+		end
+	end)
+	task.spawn(function()
+		local cgS = nil
+		pcall(function()
+			cgS = game:GetService("CoreGui")
+		end)
+		repeat task.wait() until cgS and cgS:FindFirstChild("RobloxPromptGui")
+		local overlay = nil
+		pcall(function()
+			overlay = cgS.RobloxPromptGui:FindFirstChild("promptOverlay")
+		end)
+		if not overlay then return end
+		local vimR = game:GetService("VirtualInputManager")
+		overlay.ChildAdded:Connect(function(child)
+			if child.Name == "ErrorPrompt" then
+				while not dead do
+					pcall(function()
+						vimR:SendMouseButtonEvent(478, 250, 0, true, game, 1)
+						vimR:SendMouseButtonEvent(478, 250, 0, false, game, 1)
+					end)
+					task.wait(0)
+				end
+			end
+		end)
+	end)
+end
+
+local purchaseClickAt = 0
+
+local function guardPurchasePrompt()
+	if os.clock() - purchaseClickAt < 2 then return false end
+	local hit = findUiByTextAll({ "Would you like to buy", "你想购买", "购买此", "Purchase", "Buy it now", "立即购买" })
+	if hit then
+		purchaseClickAt = os.clock()
+		return true
+	end
+	return false
+end
+
+local function startPurchaseGuard()
+	task.spawn(function()
+		while not dead do
+			task.wait(0.4)
+			guardPurchasePrompt()
+		end
+	end)
+end
+
+local function mainLoop()
+	runLoop = task.spawn(function()
+		while not dead do
+			loopBeat = os.clock()
+			if not scriptRunning then
+				task.wait(0.1)
+				continue
+			end
+			if teleporting then
+				task.wait(0.05)
+				continue
+			end
+			if srvMode() == 1 then
+				guardDisconnectUi()
+				if hrp then
+					if hrp.Position.Z >= Z_LIMIT then
+						if os.clock() >= nextTouchSearch then
+							nextTouchSearch = os.clock() + 1
+							local hasLeave = findUiByText({ "离开队伍", "Leave Party", "Leave Team", "Leave Squad" })
+							if hasLeave then
+								setStatus("正在开始游戏")
+							end
+							local curModel = currentTouchModel()
+							local model, cachedTouch = nil, nil
+							if curModel and not hasLeave then
+								model, cachedTouch = findTouchModelExcept(hrp.Position, curModel)
+							elseif not curModel then
+								model, cachedTouch = findTouchModel(hrp.Position, hasLeave and 1 or 2)
+							end
+							if model then
+								local base = (cachedTouch and cachedTouch.Position) or model:GetPivot().Position
+								local p = base - Vector3.new(0, 3, 0)
+								pcall(function()
+									hrp.CFrame = CFrame.new(p)
+									hrp.AssemblyLinearVelocity = Vector3.zero
+									hrp.AssemblyAngularVelocity = Vector3.zero
+								end)
+								lockedPos = p
+								startZoneCallLoop()
+							end
+						end
+					end
+				end
+				task.wait(0.078)
+			elseif srvMode() == 2 then
+				guardSkipCutscene()
+				guardLobbyUi()
+				if teleporting and os.clock() - lastTeleportAt > 8 then
+					teleporting = false
+					chestBusy = false
+				end
+				if not moveActive and not chestBusy and not teleporting then
+					startMoveTask()
+				end
+				task.wait(0.1)
+			else
+				task.wait(0.2)
+			end
+		end
+	end)
+end
+
+local function startChestScan()
+	scanConn = RunService.Heartbeat:Connect(function()
+		if dead or not scriptRunning or teleporting or chestBusy then return end
+		if srvMode() ~= 2 then return end
+		local now = os.clock()
+		if now - lastCheck < CHECK_INTERVAL then return end
+		lastCheck = now
+		local okScan, room, tc, gc = pcall(scanChests)
+		if not okScan then return end
+		if tc then
+			moveActive = false
+			pcall(function()
+				if hrp then
+					hrp.AssemblyLinearVelocity = Vector3.zero
+					hrp.AssemblyAngularVelocity = Vector3.zero
+				end
+			end)
+			treasureDone[room] = true
+			treasureChestDone[tc] = true
+			teleportToChest(tc)
+		elseif gc then
+			moveActive = false
+			pcall(function()
+				if hrp then
+					hrp.AssemblyLinearVelocity = Vector3.zero
+					hrp.AssemblyAngularVelocity = Vector3.zero
+				end
+			end)
+			teleportToChest(gc)
+		end
+	end)
+end
+
+local function rollbackToArchive()
+	local target = farCF or archiveCF
+	if not target then return end
+	local char = LP.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if not root then return end
+	pcall(function()
+		root.CFrame = target
+		root.AssemblyLinearVelocity = Vector3.zero
+		root.AssemblyAngularVelocity = Vector3.zero
+	end)
+end
+
+local watchConn = nil
+
+local function startWatchdog()
+	if watchConn then
+		watchConn:Disconnect()
+		watchConn = nil
+	end
+	watchConn = RunService.Heartbeat:Connect(function()
+		if not scriptRunning or dead then return end
+		pcall(function()
+			local chS = LP.Character
+			local humS = chS and chS:FindFirstChildOfClass("Humanoid")
+			if humS and humS.Sit then
+				humS.Sit = false
+				humS.Jump = true
+			end
+		end)
+		pcall(function()
+			local chP = LP.Character
+			local rp = chP and chP:FindFirstChild("HumanoidRootPart")
+			if rp and not teleporting then
+				local cx = rp.Position.X
+				local base = farCF or archiveCF
+				if not base or cx > base.Position.X + 0.1 then
+					farCF = rp.CFrame
+				end
+			end
+		end)
+		if loopBeat > 0 and os.clock() - loopBeat > 3 then
+			loopBeat = os.clock()
+			mainLoop()
+			startChestScan()
+		end
+	end)
+end
+
+local function enableMain()
+	scriptRunning = true
+	currentPoint = nil
+	lockedPos = nil
+	moveActive = false
+	lastUsedChestId = nil
+	saveOriginCFrame = nil
+	local char0 = LP.Character
+	local root0 = char0 and char0:FindFirstChild("HumanoidRootPart")
+	if not archiveCF and root0 then
+		archiveCF = root0.CFrame
+	end
+	if srvMode() ~= 1 then
+		rollbackToArchive()
+	end
+	mainBtn.Text = "刷核心:开"
+	mainBtn.BackgroundColor3 = C.bad
+	cfg.core = true
+	cfgSave()
+	statusText.Text = "已开启"
+	mainLoop()
+	startChestScan()
+	startWatchdog()
+	startRejoinGuard()
+	startDisconnectRecheck()
+	startPurchaseGuard()
+end
+
+local function disableMain()
+	scriptRunning = false
+	currentPoint = nil
+	lockedPos = nil
+	moveActive = false
+	teleporting = false
+	lastUsedChestId = nil
+	saveOriginCFrame = nil
+	runLoop = nil
+	if scanConn then
+		scanConn:Disconnect()
+		scanConn = nil
+	end
+	if noclipConn then
+		noclipConn:Disconnect()
+		noclipConn = nil
+		setNoclip(false)
+	end
+	loopBeat = 0
+	if watchConn then
+		watchConn:Disconnect()
+		watchConn = nil
+	end
+	workspace.Gravity = defaultGravity > 1 and defaultGravity or 196.2
+	if hrp then
+		pcall(function()
+			hrp.AssemblyLinearVelocity = Vector3.zero
+			hrp.AssemblyAngularVelocity = Vector3.zero
+		end)
+		local char = LP.Character
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.FilterDescendantsInstances = char and { char } or {}
+		local rayUp = workspace:Raycast(hrp.Position + Vector3.new(0, 0, 0), Vector3.new(0, 600, 0), params)
+		local rayDown = nil
+		if not rayUp then
+			rayDown = workspace:Raycast(hrp.Position, Vector3.new(0, -600, 0), params)
+		end
+		if rayUp then
+			pcall(function()
+				hrp.CFrame = CFrame.new(rayUp.Position + Vector3.new(0, 3, 0))
+			end)
+		elseif rayDown then
+			pcall(function()
+				hrp.CFrame = CFrame.new(rayDown.Position + Vector3.new(0, 3, 0))
+			end)
+		end
+		if hum then
+			pcall(function()
+				hum:ChangeState(Enum.HumanoidStateType.GettingUp)
+			end)
+		end
+	end
+	if srvMode() ~= 1 then
+		rollbackToArchive()
+	end
+	mainBtn.Text = "刷核心:关"
+	mainBtn.BackgroundColor3 = C.good
+	cfg.core = false
+	cfgSave()
+	statusText.Text = "已关闭"
+end
+
+toggleHandler = function(v)
+	if v then
+		if not scriptRunning then
+			enableMain()
+		end
+	elseif scriptRunning then
+		disableMain()
+	end
+end
+
+mainBtn.Activated:Connect(function()
+	if scriptRunning then
+		disableMain()
+	else
+		enableMain()
+	end
+end)
+
+
+closeBtn.Activated:Connect(function()
+	dead = true
+	disableMain()
+	pcall(function() gui:Destroy() end)
+end)
+
+gui.Destroying:Connect(function()
+	dead = true
+	disableMain()
+end)
+
+task.spawn(function()
+	local lastPctText = ""
+	while not dead do
+		task.wait(0.1)
+		if progressText then
+			if srvMode() == 2 then
+				if not progressText.Visible then
+					progressText.Visible = true
+				end
+				local x = 0
+				if hrp then
+					x = hrp.Position.X
+				end
+				local pct = x / TARGET_X * 100
+				if pct < 0 then pct = 0 end
+				if pct > 100 then pct = 100 end
+				local s = string.format("已前往%.1f%%路程", pct)
+				if s ~= lastPctText then
+					lastPctText = s
+					progressText.Text = s
+				end
+			elseif progressText.Visible then
+				progressText.Visible = false
+			end
+		end
+	end
+end)
+
+task.spawn(function()
+	local waitStart = os.clock()
+	while not dead do
+		task.wait(0.5)
+		local ch = LP.Character
+		local root = ch and ch:FindFirstChild("HumanoidRootPart")
+		local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
+		if root and humanoid then
+			break
+		end
+		if os.clock() - waitStart >= 20 then
+			statusText.Text = "角色模型未加载，切到同游戏服务器"
+			switchServerNow()
+			task.wait(6)
+			waitStart = os.clock()
+		end
+	end
+end)
+
+task.spawn(function()
+	if cfg.core then
+		if not scriptRunning then
+			enableMain()
+		end
+	else
+		statusText.Text = "已关闭"
+	end
+end)
